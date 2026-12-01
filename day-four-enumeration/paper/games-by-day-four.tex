@@ -1,0 +1,341 @@
+% Elsevier elsarticle-template-num, single-column preprint layout.
+\documentclass[preprint,12pt,a4paper,numbers,nopreprintline]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{algorithm,algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Id}{\mathcal J}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\ji}{\operatorname{Irr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\gfour}{60\,085\,850\,215\,046\,497\,793\,610\,491\,782\,153\,563\,261\,332}
+\newcommand{\athree}{2\,703\,848\,758\,006\,138\,621\,060\,278\,905\,236\,196}
+\hypersetup{pdftitle={The number of short partizan games born by day four},pdfauthor={Masiyuan Niu}}
+\begin{document}
+\pagestyle{plain}
+\begin{frontmatter}
+\title{The number of short partizan games born by day four}
+\author{Masiyuan Niu}
+\begin{abstract}
+Let \(\G_n\) be the ordered set of normal-play short partizan game values of birthday at most \(n\). We determine \(|\G_4|\) and the number of antichains of \(\G_3\) exactly. They are approximately \(6.00858502\times10^{40}\) and \(2.70384876\times10^{33}\), respectively. Grouping admissible antichain pairs by join reduces the enumeration to counts of ideals in subposets of \(\G_3\). A second computation starting from published canonical forms reproduces the count at each of the 1,474 joins. These counts also determine the sizes of classes of fourth-day games with prescribed lower and upper comparison endpoints in \(\G_3\). Two such classes account for \(69.887\%\) of the games. We use the class sizes to show that rank sizes in \(\G_4\) are not unimodal, answering a question of Fraser, Hirshberg and Wolfe.
+\end{abstract}
+\begin{keyword}
+Short partizan game \sep Birthday \sep Antichain \sep Distributive lattice \sep Exact enumeration
+\MSC[2020] 91A46 \sep 05A15 \sep 06D05
+\end{keyword}
+\end{frontmatter}
+\thispagestyle{plain}
+
+\section{The fourth birthday}
+How many distinct game values admit a short partizan game tree of height at most four? In normal play, two game trees represent the same value when they are equal in the Conway order. Write \(\G_n\) for the set of values of canonical birthday at most \(n\), and \(g_n=|\G_n|\). The sequence begins \(1,4,22,1474\). For the next term, Wolfe and Fraser \cite{wf} related the count to pairs of antichains on day three. Suetsugu \cite[Theorem~21]{suetsugu} proved \(10^{28.2}<g_4<4.0\cdot10^{184}\). We obtain the following exact enumeration. Throughout, \(a(P)\) counts all antichains of \(P\), including the empty one.
+
+\begin{theorem}\label{thm:main}
+The number of game values born by day four and the number of antichains of the day-three lattice are respectively
+\begin{align*}
+g_4 &= \gfour,\\
+a(\G_3) &= \athree.
+\end{align*}
+\end{theorem}
+Subtracting \(g_3=1474\) from \(g_4\) gives the number of values whose birthday is exactly four.
+
+The main difficulty is counting those pairs of day-three antichains in which every element of the first lies below or equals every element of the second. Fix the join \(q\) of the first antichain. The possible second antichains are then exactly the antichains in the principal filter of \(q\). Thus one needs the number of antichains at each of 1,474 possible joins. Sections~\ref{sec:pairs}--\ref{sec:result} construct and evaluate this table. The largest calculations count ideals by eliminating vertices of an induced Hasse graph.
+
+The entries in this table also give the number of fourth-day values in each of 654,647 classes, indexed by a pair of third-day values. Two classes exchanged by negation contain more than two thirds of the games and lie entirely on opposite sides of the middle rank. Fraser, Hirshberg and Wolfe \cite[Sec.~4]{fhw} asked whether the middle rank is always the largest. In Section~\ref{sec:ranks} we bound the contribution of every class to that rank and show that day four is the first counterexample.
+
+\section{Games and admissible antichain pairs}\label{sec:pairs}
+A short partizan game form \(X=\{X^L\mid X^R\}\) specifies two finite sets of options, each itself a game form, with finite game tree. Left and Right move alternately to an option on their respective side. A player with no move loses.
+The empty form \(0=\{\mid\}\) has birthday zero. The birthday of a nonempty form is one plus the greatest birthday of an option. We use the Conway order \cite{conway}, given recursively by
+\begin{equation}\label{eq:gameorder}
+ X\le Y\ \Longleftrightarrow\
+ (\forall L\in X^L)\ Y\not\le L
+ \quad\text{and}\quad
+ (\forall R\in Y^R)\ R\not\le X .
+\end{equation}
+Two forms give the same value if each is at most the other. A left option is dominated if it is at most another left option, and reversible if some right reply to it is at most the original game. Interchanging left and right and reversing the order gives the two definitions for a right option. A canonical form has canonical options and has no dominated or reversible options. The canonical-form theorem gives one such form per value up to isomorphism and it attains the minimum birthday \cite{conway}. We take this as the birthday of the value. Negation interchanges the two option sets and negates their members recursively. This operation reverses the order. The integers \(-n,n\) are respectively the least and greatest elements of \(\G_n\), as also follows inductively from \eqref{eq:gameorder} and the integer forms.
+
+For a finite poset \(S\), an \emph{antichain} is a subset with pairwise incomparable distinct elements. An \emph{order ideal} is a subset containing every predecessor of each of its elements. Write \(\Id(S)\) for the poset of its ideals under inclusion. Taking maximal elements and taking downward closure are inverse bijections between ideals and antichains. Hence \(a(S)=\card{\Id(S)}\). A filter is defined by the reverse order. Write \(\dn x\) and \(\up x\) for the principal ideal and filter. A lattice has a least upper bound \(x\vee y\) and a greatest lower bound \(x\wedge y\) for each pair. A nonbottom element \(j\) is join-irreducible if \(j=u\vee v\) implies \(j=u\) or \(j=v\).
+
+Write \(\ji(P)\) for the set of join-irreducibles of a finite lattice \(P\). Each \(\G_n\) is a finite distributive lattice \cite{cpw}, and \(\card{\ji(\G_{n+1})}=2g_n\) by Fraser, Hirshberg and Wolfe \cite[Theorem~4]{fhw}. In a finite distributive lattice every element is the join of the irreducibles below it, by induction on the order. Each irreducible is join-prime, since
+\(j\le u\vee v\) implies \(j=(j\wedge u)\vee(j\wedge v)\).
+Consequently \(x\mapsto\{j\in\ji(P):j\le x\}\) identifies \(P\) with \(\Id(\ji(P))\). This map takes joins to unions. Its inverse sends an ideal of irreducibles to their join, taking the empty join to the bottom.
+
+Let \(P=\G_n\) and let \(\mathcal A(P)\) be its set of antichains, including the empty antichain. The Wolfe--Fraser correspondence \cite{wf}, in the form stated by Wolfe \cite[Sec.~5, p.~129]{wolfe}, counts the \(g_{n+1}-g_n\) new values by ordered pairs \(B,T\in\mathcal A(P)\) such that \(b<t\) for every \(b\in B\) and \(t\in T\). Replacing \(<\) by \(\le\) adds precisely the \(g_n\) pairs \((\{x\},\{x\})\). Indeed, if \(x\in B\cap T\), every element of \(B\) is at most \(x\) and every element of \(T\) is at least \(x\), so both antichains are singletons. Hence the cumulative count is
+\begin{equation}\label{eq:pairs}
+g_{n+1}=\card{\{(B,T)\in\mathcal A(P)^2:
+            b\le t\text{ for all }b\in B,\ t\in T\}} .
+\end{equation}
+
+For the day-four enumeration put \(P=\G_3\), \(A=a(P)\), \(D(q)=a(\dn q)\), \(W(q)=a(\up q)\). The \emph{join mass} \(\nu(q)\) counts nonempty antichains of \(P\) with join \(q\).
+\begin{corollary}\label{cor:sum}
+The principal-ideal counts, the total number of antichains, and the next birthday count satisfy
+\begin{equation}\label{eq:totals}
+\begin{gathered}
+ D(q)=1+\sum_{p\le q}\nu(p),\qquad A=1+\sum_{q\in P}\nu(q),\\
+ g_4=A+\sum_{q\in P}\nu(q)D(-q).
+\end{gathered}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Partition nonempty antichains by their join. Such an antichain lies in \(\dn q\) exactly when its join is at most \(q\). In \eqref{eq:pairs}, an empty \(B\) admits all \(A\) choices of \(T\). A nonempty \(B\) with join \(q\) admits exactly the antichains in \(\up q\). Negation gives \(W(q)=D(-q)\).
+\end{proof}
+\begin{example}
+On day one the order is a diamond. In the order bottom, two middle elements, top, the masses are \(1,1,1,2\). The two contributions at the top come from its singleton and the pair of middle elements. There are six antichains. The corresponding filter counts are \(6,3,3,2\), so the next day has \(6+6+3+3+2\cdot2=22\) values.
+\end{example}
+
+\section{Computing the join masses}\label{sec:reduction}
+\subsection{A residual poset for each join}
+For \(q\in P\), let \(I_q=\ji(P)\cap\dn q\), and put
+\[
+ H_q=\dn q\ \setminus\!\!\bigcup_{j\in I_q}\dn j .
+\]
+All residual sets carry their induced orders.
+\begin{lemma}\label{lem:kernel}
+\(\nu(\bot)=1\), and \(\nu(q)=a(H_q)\) for \(q\ne\bot\). If \(k\) elements of \(S\) are comparable with every element of \(S\), deleting them all gives a poset \(S^\circ\) with \(a(S)=a(S^\circ)+k\).
+\end{lemma}
+\begin{proof}
+For \(q\ne\bot\), a nonempty ideal of \(\dn q\) has join \(q\) exactly when it contains every \(j\in I_q\). Necessity follows from join-primality applied to its maximal elements, and sufficiency follows from \(q=\bigvee I_q\). Including all of \(I_q\) forces the ideal \(K=\bigcup_{j\in I_q}\dn j\). Deleting \(K\) and adjoining it back gives inverse bijections between these ideals and the ideals of \(H_q\), since \(K\) is a down-set. The maximal elements of each extended ideal have join \(q\). At the bottom only its singleton has the required join. Finally an antichain meeting a universally comparable vertex consists of that vertex alone. This accounts for exactly \(k\) singletons.
+\end{proof}
+
+\subsection{A basis of finite counting problems}
+The input order contains 1,474 points and 654,647 weak comparisons including the diagonal. Its 44 join-irreducibles give each point a 44-bit ideal coordinate, with order given by inclusion. We reconstructed the order from the canonical options using \eqref{eq:gameorder} and checked the size of each day's table through day three using \eqref{eq:pairs} on the preceding day. The two labellings used in the computation are compared in Section~\ref{sec:independent}.
+
+We use direct counts of \(D(q)\) on a down-set \(E\) of 994 points. Taking these points in a linear extension, the first equation of \eqref{eq:totals} gives each \(\nu(q)\) by subtracting 1 and the masses of its strict predecessors. The day-three order has an order-preserving involution \(\tau\). We check the supplied permutation against the full order relation. It preserves joins and antichains, so \(\nu(\tau q)=\nu(q)\). The 480 remaining points give 313 unknown orbit values. We describe the equations that allow 231 of them to serve as coordinates.
+
+Let \(O\) consist of the 22 values in \(\G_2\), viewed as join-irreducibles of \(\G_3\) under the representation of Fraser, Hirshberg and Wolfe \cite{fhw}. Only their join-primality is used below. Define
+\[
+ \tr(q)=O\cap\dn q,\qquad F_q=\dn q\ \setminus\!\!\bigcup_{e\in\tr(q)}\dn e .
+\]
+\begin{lemma}\label{lem:trace}
+For every \(q\in P\),
+\[
+ a(F_q)={\bf1}_{\tr(q)=\varnothing}
+       +\sum_{\substack{r\le q\\\tr(r)=\tr(q)}}\nu(r).
+\]
+\end{lemma}
+\begin{proof}
+Adjoining the deleted down-set identifies ideals of \(F_q\) with ideals of \(\dn q\) containing \(\tr(q)\). A nonempty ideal with join \(r\) contains exactly the elements of \(\tr(r)\) among \(O\), by join-primality. Since \(r\le q\), containing \(\tr(q)\) is equivalent to equality of traces. The empty ideal is eligible exactly when \(\tr(q)\) is empty.
+\end{proof}
+Thus \(a(F_q)\) and \(D(q)\) are affine functions of the masses, while \(a(H_q)\) for \(q\ne\bot\) is a single mass. The numerical system uses 16 specified trace counts, 29 identifications of trace posets, and 37 identifications after deleting universally comparable vertices from trace posets, join kernels or principal ideals. For an isomorphism or anti-isomorphism \(S^\circ\simeq R^\circ\), the identity used is
+\[
+      a(S)-k_S=a(R)-k_R .
+\]
+Indeed, a bijection preserving comparability in either direction preserves antichains. The electronic tables specify the two sets, the orientation and the image of every vertex for all 66 identifications. Their check is to compare the restricted order matrices entry by entry. The 16 constants can be recounted by the recursion of Section~\ref{sec:count}. These constructions account for all 82 rows.
+
+Let \(K\) be the set of 231 selected representatives and \(T_q=H_q^\circ\) for \(q\in K\). Substituting the values \(\nu(q)=a(T_q)+k_q\) leaves an \(82\times82\) integer matrix on the other orbit representatives. With rows in the accompanying basis order and remaining representatives in increasing order of their smaller orbit index, its determinant is \(-1\). The verifier constructs the entries using Lemma~\ref{lem:trace} and \eqref{eq:totals} and computes this determinant by fraction-free elimination. Hence the 82 remaining masses are uniquely determined over the integers (the adjugate formula suffices). Solving the equations over the rationals and substituting the integral solution in each input row recovers all pointwise masses.
+
+For an arithmetic cross-check, expanding~\eqref{eq:totals} gives
+\[
+ g_4=2A-1+\sum_{p\le -q}\nu(p)\nu(q).
+\]
+For each of the 480 points \(q\notin E\), the order table gives \(\dn(-q)\subseteq E\). Every product in the sum therefore has at least one known factor. Substituting the solution of the linear system expresses both \(g_4\) and \(A\) as affine functions of the 231 selected counts. We evaluate these functions as well as the original sums.
+
+\section{Exact counts on induced subposets}\label{sec:count}
+\subsection{Disjoint decomposition by a chain}
+\begin{proposition}\label{prop:chain}
+Let \(c_1<\cdots<c_l\) be a nonempty chain in \(S\). Set \(L_0=U_{l+1}=\varnothing\), \(L_j=\dn_S c_j\) and \(U_j=\up_S c_j\) for \(1\le j\le l\). Then
+\[
+         a(S)=\sum_{j=0}^{l} a\bigl(S\setminus(L_j\cup U_{j+1})\bigr).
+\]
+\end{proposition}
+\begin{proof}
+An ideal meets the chain in one prefix of length \(j\). All of \(L_j\) is forced in and all of \(U_{j+1}\) is forced out. They are disjoint. Adjoining \(L_j\) extends any ideal of the residual set to an ideal of \(S\), since no predecessor of a residual point can belong to the filter \(U_{j+1}\). Conversely restriction to the residual cancels this extension. Sum the disjoint counts over the possible prefixes.
+\end{proof}
+Every child omits a chain vertex, so iteration terminates. Identical residual sets may be counted once within a root and their weights added. The two-branch case \(l=1\) permits further subdivision of a slow leaf. Antichains can be chosen independently in the connected components of the comparability graph, so their counts multiply. Over the connected components \(C_i\) of the incomparability graph the answer is \(1+\sum_i(a(C_i)-1)\), since every nonempty antichain lies in one such component.
+
+\subsection{Counting ideals within a leaf}\label{sec:leaf}
+An outer leaf is an induced poset \(S\) produced by the chain partition. The empty poset contributes one ideal and a singleton contributes two. On larger leaves we first apply the component factorizations above whenever possible. On a remaining component the counter uses variable elimination \cite{dechter}. If its tables are too large, Proposition~\ref{prop:chain} gives smaller problems, each solved by the same rules.
+
+Form the Hasse graph of the current induced poset \(S\). An ideal is a bit assignment satisfying \(x_v\le x_u\) whenever \(u<v\) is a cover in \(S\). These inequalities imply all order inequalities by transitivity. Eliminate the vertices of the undirected Hasse graph in an order \(v_1,\ldots,v_s\). Just before removing \(v_i\), let \(S_i\) be its surviving neighbors, put \(B_i=S_i\cup\{v_i\}\), and join the vertices of \(S_i\) pairwise. These added edges are used only to form bags. For \(S_i\ne\varnothing\), take the bag of the earliest vertex in \(S_i\) as the parent of \(B_i\). Since \(S_i\) is now a clique, the parent contains \(S_i\). Every cover appears in a bag, and the bags containing any fixed vertex form a connected subtree, since each parent retains that vertex until its elimination.
+
+\begin{proposition}\label{prop:dp}
+For \(z\in\Id(S_i)\), let \(f_i(z)\) count the compatible ideal assignments to the bags in the subtree rooted at \(i\) that restrict to \(z\) on \(S_i\). If \(j\) ranges over the children of \(i\), then
+\[
+ f_i(z)=
+ \sum_{\substack{b\in\Id(B_i)\\ b\cap S_i=z}}
+       \prod_{j} f_j(b\cap S_j),\qquad z\in\Id(S_i).
+\]
+At a root the empty separator has one entry. The product of these root entries is \(a(S)\).
+\end{proposition}
+\begin{proof}
+An assignment on a bag is a subset of that bag. We require it to be an ideal for the order induced from \(S\). Every global ideal satisfies these local conditions. Conversely, compatible bag assignments define one assignment on the union by connectedness of the bags for each vertex. They enforce every cover and therefore give an ideal. For a fixed \(b\), assignments in disjoint child subtrees can be chosen independently after prescribing their separator restrictions. The product counts these choices, and summing over \(b\) counts every compatible assignment once. Induction from the leaves and multiplication across components prove the claim.
+\end{proof}
+Algorithm~\ref{alg:leaf} evaluates this recurrence. All comparisons within a bag are taken in the order induced from \(S\). To list its antichains, start with the empty set and extend a partial antichain only by later vertices incomparable with all its members, in a fixed vertex order. Every antichain has exactly one such listing, and its downward closure is the unique bag ideal having those maximal elements. Thus the inner loop visits \(a(B_i)\) assignments at bag \(i\). A separator table has at most \(a(S_i)\) entries.
+
+\begin{algorithm}[!t]
+\caption{Counting ideals by elimination on Hasse graph separators}\label{alg:leaf}
+\begin{algorithmic}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\Require A finite poset \(S\) and an elimination order of its vertices.
+\Ensure The number \(a(S)\) of order ideals.
+\State Construct the bags \(B_i\), separators \(S_i\), and parent links as above.
+\State \(N\gets 1\).
+\For{each bag \(i\) in elimination order (children before parents)}
+  \State Initialize \(f_i\) to zero.
+  \For{each antichain \(C\) of \(B_i\), including \(\varnothing\)}
+    \State \(b\gets\bigcup_{v\in C}\dn_{B_i}v\), \quad \(z\gets b\cap S_i\).
+    \State \(f_i(z)\gets f_i(z)+\prod_{j\text{ child of }i}f_j(b\cap S_j)\).
+  \EndFor
+  \If{\(S_i=\varnothing\)} \State \(N\gets N f_i(\varnothing)\). \EndIf
+\EndFor
+\State \Return \(N\).
+\end{algorithmic}
+\end{algorithm}
+
+For the native counter there is a simple check on the integer range. For any induced \(S\subseteq P\) and any bipartition \(P=P_0\sqcup P_1\), restriction of an antichain to the two parts is injective. For the two supplied parts of size 737 the checked counts are
+\[
+ a(P_0)=78\,699\,235\,787\,915\,514,\qquad
+ a(P_1)=87\,417\,755\,357\,126\,065\,909 .
+\]
+Thus \(a(S)\le a(P_0)a(P_1)<2^{123}\). The native unsigned 128-bit additions and multiplications evaluate the recurrences modulo \(2^{128}\). The bound determines each induced count uniquely from its final residue. Counts never determine branching through their residues. An optional checked-arithmetic build tests each count addition and multiplication and also recounts the two factors directly. Signed reconstruction and the final \(g_4\) use arbitrary-precision integers.
+
+\section{Evaluation and verification}\label{sec:result}
+\begin{table}[H]
+\centering
+\caption{The 231 selected kernels. Distinct outer leaves are counted separately for each root.}
+\begin{tabular}{lrr}
+\toprule
+Evaluation of the kernel & Roots & Outer leaves\\
+\midrule
+Direct counts &54& \multicolumn{1}{c}{--}\\
+Chain-prefix decomposition &177&446,995\\
+\midrule
+Total &231&446,995\\
+\bottomrule
+\end{tabular}
+\label{tab:census}
+\end{table}
+For each decomposed root \(q\), let \(m_{qi}\) denote the multiplicity of leaf \(S_{qi}\). The table for that root supplies
+\begin{equation}\label{eq:leafsum}
+       a(T_q)=\sum_i m_{qi}a(S_{qi})-k_q .
+\end{equation}
+The outer partition is taken on \(H_q\) before trimming, so \(k_q\) is subtracted once for the whole root. Table~\ref{tab:census} gives the number of summands.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Proposition~\ref{prop:dp} at the terminal cases of Proposition~\ref{prop:chain}. Equation~\eqref{eq:leafsum} then gives the selected kernel counts from the integer tables. Lemma~\ref{lem:kernel}, triangular subtraction on \(E\), and the nonsingular system of Section~\ref{sec:reduction} yield the table of \(\nu(q)\). The two sums from this table are
+\begin{align*}
+\sum_{q\in P}\nu(q)
+ &=2\,703\,848\,758\,006\,138\,621\,060\,278\,905\,236\,195,\\
+\sum_{q\in P}\nu(q)D(-q)
+ &=60\,085\,847\,511\,197\,739\,787\,471\,870\,721\,874\,658\,025\,136 .
+\end{align*}
+For the second sum \(D(r)\) is rebuilt as one plus the sum of the masses in \(\dn r\). Adding one to the first integer gives \(A\). Adding \(A\) to the second gives \(g_4\) by Corollary~\ref{cor:sum}.
+\end{proof}
+
+\subsection{Verification from canonical forms}\label{sec:independent}
+A second computation starts with the 1,474 canonical forms published by Clow, Davies and McKay \cite{cdm}. It constructs the order by Conway comparison \eqref{eq:gameorder} and checks every comparison against inclusion in the 44-bit ideal coordinates. Starting from this order, it counts small kernels, constructs its own trace equations by Lemma~\ref{lem:trace}, and partitions the remaining kernels into leaves. It checks every isomorphism used in an equation on the two restricted order relations. It selects independent rows by elimination modulo two and solves the resulting system over the rationals. Nonsingularity modulo two implies nonsingularity over the rationals.
+
+The two enumerations use the same C++ implementation of Proposition~\ref{prop:dp}. They agree on both totals and on every entry of \(\nu\) and \(D\) after relabelling. A separate frontier algorithm checks individual leaves using a different recurrence. In the first run it reproduces 296 distinct leaf counts, covering all 177 decomposed roots. In the second it reproduces one leaf in each of 24 large roots. Both leaf algorithms agree with exhaustive enumeration on all 357 five-point orders whose natural labelling is a linear extension. The appendix gives the resources used in the replication.
+
+For the first run we also regenerate the outer partitions and their multiplicities, recount the 994 recovered join masses, the 54 direct kernel inputs, the 16 trace constants and both factors in the integer range bound. Inclusion--exclusion on ideal coordinates recovers all 1,474 masses from \(D\). The affine evaluations of Section~\ref{sec:reduction} give the same final integers as \eqref{eq:totals}.
+
+\section{Where the fourth-day games lie}\label{sec:ranks}
+Fraser, Hirshberg and Wolfe \cite[Sec.~4]{fhw} asked whether the middle level of the game lattice is its largest. The ranks are symmetric under negation, and the middle rank is largest through day three \cite[Sec.~3]{wolfe}. We use the same join counts that give Theorem~\ref{thm:main} to locate two large classes away from the centre and to bound the middle rank from above.
+
+\subsection{Class sizes from the join counts}
+Put \(P=\G_3\) and \(m=g_3=1474\). A game \(X\in\G_4\) determines two ideals of \(P\),
+\[
+ I_X=\{p\in P:p\le X\},\qquad J_X=\{p\in P:p\le -X\}.
+\]
+Thus \(-J_X\) is the filter of old games above \(X\). We first identify which pairs of ideals can occur and how their sizes give the rank of \(X\).
+
+\begin{lemma}\label{lem:profile}
+The map \(X\mapsto(I_X,J_X)\) is a bijection onto the pairs of ideals \(I,J\) satisfying \(i\le-j\) for all \(i\in I\), \(j\in J\). In these coordinates
+\[
+ X\le Y\ \Longleftrightarrow\
+ I_X\subseteq I_Y,\ J_X\supseteq J_Y,\qquad
+ \operatorname{rk}(X)=m+|I_X|-|J_X|.
+\]
+\end{lemma}
+\begin{proof}
+If \(X\le Y\), both inclusions follow by transitivity. Conversely, suppose both inclusions hold. If \(Y\le L\) for a left option of \(X\), then \(-L\in J_Y\subseteq J_X\) gives \(X\le L\), a contradiction. If \(R\le X\) for a right option of \(Y\), then \(R\in I_X\subseteq I_Y\) gives \(R\le Y\), again a contradiction. All these options belong to \(P\), so \eqref{eq:gameorder} proves \(X\le Y\). The map is therefore injective. Taking the maximal elements of \(I\) and the minimal elements of \(-J\) identifies the possible ideal pairs satisfying the stated inequalities with the pairs counted by \eqref{eq:pairs}. Their number is \(g_4\), proving surjectivity.
+
+The integer \(m+|I_X|-|J_X|\) increases strictly along every chain. Its values at the bottom and top are 0 and \(2m\). Every maximal chain has \(2m+1\) elements \cite[Theorem~6]{fhw}, so the integer increases by one at each cover. This proves the rank formula. Negation interchanges \(I_X\) and \(J_X\).
+\end{proof}
+
+Set \(q=\bigvee I_X\) and \(t=\bigvee J_X\), assigning the empty join to the bottom of \(P\). Write \(f(q)=\nu(q)+{\bf1}_{q=\bot}\). This is the number of ideals of \(P\) with join \(q\), since an ideal and its maximal antichain have the same join. All pairs with prescribed joins are admissible precisely when \(q\le-t\). The class with these joins therefore has size
+\begin{equation}\label{eq:classes}
+ f(q)\,f(t),\qquad q\le-t.
+\end{equation}
+Summing \eqref{eq:classes} over the comparable pairs of \(P\) recovers \(g_4\). Negation exchanges the classes indexed by \((q,t)\) and \((t,q)\).
+
+For an ideal \(I\) of join \(q\), Lemma~\ref{lem:kernel} gives \(K_q\subseteq I\subseteq\dn q\), where \(K_q=\bigcup_{j\in\ji(P),\,j\le q}\dn j\). Both endpoints occur, including at \(q=\bot\). Put \(l_q=|K_q|\), \(u_q=|\dn q|\). The rank range of the class \((q,t)\) therefore has endpoints
+\begin{equation}\label{eq:rank-range}
+ m+l_q-u_t,\qquad m+u_q-l_t .
+\end{equation}
+
+Evaluating \eqref{eq:classes} finds exactly two largest classes among the 654,647 pairs. Their joins are \((s,-s)\) and \((-s,s)\), with \(s\) of rank 15 and \(-s\) of rank 29 in \(P\). Each class contains
+\[
+ 20\,996\,092\,904\,246\,261\,897\,872\,701\,806\,781\,351\,737\,400
+\]
+games. Together they account for \(69.887\%\) of \(\G_4\) to three decimal places. The size ranges \([l_s,u_s]=[34,163]\) and \([l_{-s},u_{-s}]=[184,995]\) are disjoint. Consequently every game in the first class lies between ranks 513 and 1453, and every game in the second lies between ranks 1495 and 2435. This locates a large fraction of the census. To decide whether a single off-centre rank exceeds the middle rank, we must also control what the remaining classes contribute at the centre.
+
+\subsection{The middle rank}
+\begin{theorem}\label{thm:ranks}
+The rank sizes of \(\G_4\) are not unimodal. Some rank between 513 and 1453, and its reflection under negation, each contain more than 25 times as many games as the middle rank. Fewer than \(0.175\%\) of all games lie on the 121 ranks from 1414 through 1534.
+\end{theorem}
+\begin{proof}
+Let \(c_k\) be the number of games on rank \(k\). We bound the contribution of each class \((q,t)\) to the band \(|k-m|\le h\). For a pair \((I,J)\) in that band, the rank formula gives
+\[
+ (u_q-|I|)+(|J|-l_t)\le u_q-l_t+h.
+\]
+The two terms count the points of a filter in \(H_q=\dn q\setminus K_q\) and of an ideal in \(H_t\), respectively. A partition of these two posets into chains encodes the pair by the suffix lengths of the filter and the prefix lengths of the ideal. These lengths determine the pair. Take minimum chain partitions, with \(d=\operatorname{width}(H_q)+\operatorname{width}(H_t)\) chains in total, where width is the largest size of an antichain \cite{dilworth}. Interchanging \(I\) and \(J\) gives an encoding with the same \(d\) and with upper bound \(u_t-l_q+h\). Use the smaller bound and write \(b=h+\min(u_q-l_t,u_t-l_q)\). The class contributes zero if \(b<0\). Otherwise it contributes at most
+\begin{equation}\label{eq:band}
+ \min\left\{ f(q)f(t),\binom{b+d}{d}\right\},
+\end{equation}
+since the binomial coefficient counts all vectors of \(d\) nonnegative integers of sum at most \(b\).
+
+For \(h=0\) and \(h=60\), summing \eqref{eq:band} gives the respective upper bounds
+\begin{align*}
+ c_{1474} &\le 868\,688\,501\,523\,505\,804\,315\,486\,839\,081\,425\,618,\\
+ \sum_{|k-1474|\le60}c_k &\le
+ 105\,038\,741\,132\,445\,809\,112\,089\,515\,920\,491\,581\,170.
+\end{align*}
+For each residual poset the width used in the sum is certified by a partition into chains and an antichain of the same size. Each of the two largest classes occupies at most 941 ranks. Dividing its cardinality by 941 gives more than \(2.2312\times10^{37}\) games on at least one rank of that range, whereas \(25c_{1474}<2.1718\times10^{37}\). Negation supplies the reflected rank of equal size. A symmetric unimodal sequence must attain its maximum in the middle, so these inequalities disprove unimodality. Dividing the second upper bound by \(g_4\) gives the asserted proportion.
+\end{proof}
+
+The same rank bounds have a consequence for the next birthday. Summing \eqref{eq:classes} over the classes whose two endpoints in \eqref{eq:rank-range} are within 1,016 ranks of the middle places at least
+\[
+ 58\,877\,494\,666\,008\,165\,977\,565\,251\,625\,474\,452\,191\,760
+\]
+games in that range. Subtract the preceding upper bound for the central 121 ranks and divide by the 1,912 remaining ranks. Rounding up gives a rank with at least
+\[
+ M=30\,738\,732\,178\,282\,280\,422\,831\,151\,730\,938\,263\,918
+\]
+games. Any \(M\) games on that rank form an antichain. For every subset \(B\) of those games, both \((B,\varnothing)\) and \((B,\{\top\})\) satisfy \eqref{eq:pairs} in \(\G_4\). These are \(2^{M+1}\) distinct pairs. Thus \(g_5\ge2^{M+1}\), or \(\log_{10}g_5>9.25328\times10^{36}\).
+
+\section*{Data and software}
+The day-three order, the 1,474 join counts, the leaf records and the verification programs are available in the \href{https://github.com/My-Nlll/combinatorial-game-theory/tree/main/day-four-enumeration}{electronic archive accompanying this paper}. The archive includes the canonical forms used in the second computation and a bijection between the two labellings. The class sizes and rank bounds in Section~\ref{sec:ranks} can be recalculated from either pointwise table and its associated order.
+
+\section*{Use of AI tools}
+OpenAI's ChatGPT and Codex assisted with developing the enumeration, implementing the programs, running the computations, and drafting and revising the manuscript. The code and finite data used for the mathematical claims are supplied with the paper.
+
+\appendix
+\section{Computational resources for the replication}\label{sec:resources}
+% BEGIN INDEPENDENT RESOURCE REPORT
+\paragraph{Resources and outcome.}
+The second computation began on 1 December 2026 and used two logical shards with 32 CPU workers each. The initial instances provided 32 virtual CPUs and 64 GB of RAM each. One shard moved to a third host after 25,605 completed leaf positions. The container memory peaks were 0.53, 0.44, 0.45 GiB in the order listed in the supplement. All enumeration used host CPUs. A further 3 hosts with 32 CPU workers each evaluated 39,186 leaf positions from the final roots, bringing peak concurrency to 128 CPU workers. Their input masks and outputs were checked individually. The elapsed time from the start of the first shard to completion of the last was 5.112 hours. The recorded total was 302.733 CPU hours. Completed phases report process and child CPU time from compilation through counting. At each transfer the outgoing phase reports the container CPU counter at suspension, including setup and timing tests. The subsequent local replay is excluded. The local partition audit, frontier sample, exact reconstruction and pointwise comparison took 126.3 seconds.
+The checked C++ counter evaluated 448,748 outer leaf occurrences. Reconstruction from these records gave both integers in Theorem~\ref{thm:main} and reproduced all 1,474 entries of both \(\nu\) and \(D\) under an explicitly checked order isomorphism. The two computations share the separator recurrence and its C++ implementation. The input labelling, equations and numerical counts of the second computation were generated anew. Independent frontier counts also agreed at one leaf in each of 24 large roots of the second computation.
+% END INDEPENDENT RESOURCE REPORT
+
+\begin{thebibliography}{10}
+\small
+\bibitem{wf} D. Wolfe and W. Fraser, Counting the number of games, \emph{Theoret. Comput. Sci.} 313 (2004), 527--532. \href{https://doi.org/10.1016/j.tcs.2003.05.001}{doi:10.1016/j.tcs.2003.05.001}.
+\bibitem{suetsugu} K. Suetsugu, Improving upper and lower bounds of the number of games born by day 4, in \emph{Games of No Chance 6}, MSRI Publ. 71, Cambridge University Press, 2025, 447--460. \href{https://doi.org/10.1017/9781009565486.020}{doi:10.1017/9781009565486.020}.
+\bibitem{fhw} W. Fraser, S. Hirshberg and D. Wolfe, \href{https://doi.org/10.5281/zenodo.7948562}{The structure of the distributive lattice of games born by day \(n\)}, \emph{Integers} 5 (2005), no.~2, A06.
+\bibitem{conway} J. H. Conway, \emph{On Numbers and Games}, Academic Press, 1976.
+\bibitem{cpw} D. Calistrate, M. Paulhus and D. Wolfe, \href{https://doi.org/10.1017/9781316135167.003}{On the lattice structure of finite games}, in \emph{More Games of No Chance}, MSRI Publ. 42, Cambridge University Press, 2002, 25--30.
+\bibitem{wolfe} D. Wolfe, \href{https://doi.org/10.1017/CBO9780511807251.005}{On day \(n\)}, in \emph{Games of No Chance 3}, MSRI Publ. 56, Cambridge University Press, 2009, 125--132.
+\bibitem{dechter} R. Dechter, \href{https://doi.org/10.1016/S0004-3702(99)00059-4}{Bucket elimination: A unifying framework for reasoning}, \emph{Artificial Intelligence} 113 (1999), 41--85.
+\bibitem{cdm} A. Clow, A. Davies and N. A. McKay, \href{https://arxiv.org/abs/2505.06206v1}{Constructing all birthday 3 games as digraphs}, arXiv:2505.06206v1 (2025), with electronic certificate.
+\bibitem{dilworth} R. P. Dilworth, \href{https://doi.org/10.2307/1969503}{A decomposition theorem for partially ordered sets}, \emph{Ann. of Math.} (2) 51 (1950), 161--166.
+\end{thebibliography}
+\end{document}

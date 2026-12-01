@@ -1,8 +1,8 @@
 __pycache__/
 *.py[cod]
 /trash/
-/.edition/
-/work-exact/
+.edition/
+work-exact/
 *.aux
 *.log
 *.out

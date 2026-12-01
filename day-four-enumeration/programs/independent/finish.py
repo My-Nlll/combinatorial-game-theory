@@ -10,6 +10,7 @@ import tempfile
 from compare import compare
 from evaluate import read
 from benchmark import targeted_workload
+from run import NO_WINDOW
 
 
 def finish(dest):
@@ -88,12 +89,12 @@ def finish(dest):
         tmp=Path(scratch)
         for _ in range(2):
             subprocess.run(["pdflatex","-halt-on-error","-interaction=nonstopmode",f"-output-directory={tmp}",str(tex)],
-                           cwd=root,check=True,stdout=subprocess.DEVNULL)
+                           cwd=root,check=True,stdout=subprocess.DEVNULL,creationflags=NO_WINDOW)
         log=(tmp/"games-by-day-four.log").read_text(encoding="latin1")
         if "undefined references" in log or re.search(r"Overfull \\[hv]box",log):
             raise RuntimeError("paper layout or references require review")
         pdf=tmp/"games-by-day-four.pdf"
-        text=subprocess.check_output(["pdftotext","-layout",str(pdf),"-"]).decode("utf8")
+        text=subprocess.check_output(["pdftotext","-layout",str(pdf),"-"],creationflags=NO_WINDOW).decode("utf8")
         compact="".join(text.split())
         if any(x not in compact for x in (result["g4"],result["a_G3"],f"{cpu:.3f}",f"{wall:.3f}")) or text.count("Masiyuan Niu")!=1:
             raise ValueError("final PDF content")
@@ -105,10 +106,10 @@ def finish(dest):
            "programs/reproduce.py","programs/compute/restart_exact/export_ideal_bag_input.py",
            "programs/compute/restart_exact/ideal_bag_dp.cpp"]
     def git(*args,**kwargs):
-        return subprocess.run(["git",*args],cwd=root,check=True,**kwargs)
+        return subprocess.run(["git",*args],cwd=root,check=True,creationflags=NO_WINDOW,**kwargs)
     git("add","--",*files)
     git("diff","--cached","--check")
-    if subprocess.run(["git","diff","--cached","--quiet"],cwd=root).returncode==1:
+    if subprocess.run(["git","diff","--cached","--quiet"],cwd=root,creationflags=NO_WINDOW).returncode==1:
         git("commit","--only","-m","Reproduce the day-four enumeration from published canonical forms","--",*files)
     git("push","origin","HEAD:main")
     local=git("rev-parse","HEAD",capture_output=True,text=True).stdout.strip()

@@ -21,13 +21,15 @@ from pathlib import Path
 from compute.common import ROOT, iter_bits, read_order
 from compute.join_histogram.common import ORDER, load_ideal_masks
 
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
 
 def build(source: str, provided: Path | None, folder: Path, flags=()) -> Path:
     if provided is not None:
         return provided.resolve(strict=True)
     binary = folder / (source + (".exe" if os.name == "nt" else ""))
     subprocess.run([os.environ.get("CXX", "g++"), "-O3", "-march=native", "-std=c++17", *flags,
-                    str(Path(__file__).with_name(source + ".cpp")), "-o", str(binary)], check=True)
+                    str(Path(__file__).with_name(source + ".cpp")), "-o", str(binary)], check=True, creationflags=NO_WINDOW)
     return binary
 
 
@@ -40,7 +42,7 @@ def positive_decimal(text):
 def reconstruct(q, folder):
     root_file = folder / "root.txt"
     subprocess.run([sys.executable, "-B", "-m", "compute.restart_exact.export_ideal_bag_input",
-                    str(q), str(root_file)], cwd=ROOT, check=True)
+                    str(q), str(root_file)], cwd=ROOT, check=True, creationflags=NO_WINDOW)
     fields = list(map(int, root_file.read_text().split()))
     root_q, n_h, removed, chain_len = fields[:4]
     if root_q != q or chain_len or len(fields) != n_h + 4:
@@ -68,7 +70,7 @@ def read_plan(bag, root_file, q, n, kernel, index, coords, archive):
     cut = archive["frontier"]
     if cut != 270:
         raise ValueError("this archive protocol uses frontier 270")
-    summary = subprocess.check_output([str(bag), str(root_file), "frontier", str(cut)], text=True).split()
+    summary = subprocess.check_output([str(bag), str(root_file), "frontier", str(cut)], text=True, creationflags=NO_WINDOW).split()
     stats = dict(zip(summary[::2], summary[1::2]))
     count = int(stats["distinct_leaves"])
     answers = [positive_decimal(text) for text in archive["answers"]]
@@ -87,7 +89,7 @@ def read_plan(bag, root_file, q, n, kernel, index, coords, archive):
     masks = []
     digest = hashlib.sha256()
     with subprocess.Popen([str(bag),str(root_file),"frontier",str(cut),"all"],
-                          stdout=subprocess.PIPE,text=True,encoding="ascii") as plan:
+                          stdout=subprocess.PIPE,text=True,encoding="ascii",creationflags=NO_WINDOW) as plan:
         assert plan.stdout is not None
         try:
             for i in range(count):
@@ -163,7 +165,7 @@ def exact_sample(mask, program, args, coords, down, up):
         calls+=1
         try:
             result=subprocess.run([str(program),str(args.states)], input=frontier_input(part,coords,down),
-                                  capture_output=True,text=True,timeout=max(0.01,remaining),check=True)
+                                  capture_output=True,text=True,timeout=max(0.01,remaining),check=True,creationflags=NO_WINDOW)
         except subprocess.TimeoutExpired:
             return None,calls,maximum
         fields=dict(t.split("=",1) for t in result.stdout.split() if "=" in t)

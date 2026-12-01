@@ -16,7 +16,8 @@ class Native:
         file = Path(self.folder.name)/("traces"+ext)
         flags=["-static-libstdc++","-static-libgcc"] if sys.platform=="win32" else []
         subprocess.run(["g++","-O3","-march=native","-std=c++17","-shared","-fPIC",*flags,
-                        str(Path(__file__).with_name("trace_native.cpp")),"-o",str(file)],check=True)
+                        str(Path(__file__).with_name("trace_native.cpp")),"-o",str(file)],check=True,
+                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         self.lib = c.CDLL(str(file))
         self.words = (p.n+63)//64
         self.width = self.words*8

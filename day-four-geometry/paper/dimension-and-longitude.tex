@@ -1,0 +1,214 @@
+% Single-column preprint in the elsarticle class.
+\documentclass[preprint,12pt,a4paper,numbers,nopreprintline]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Id}{\mathcal J}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\lon}{\operatorname{long}}
+\newcommand{\widthofposet}{\operatorname{width}}
+\hypersetup{pdftitle={Order dimension and companion longitude of the fourth-day game lattice},pdfauthor={Masiyuan Niu}}
+\begin{document}
+\pagestyle{plain}
+\begin{frontmatter}
+\title{Order dimension and companion longitude of the fourth-day game lattice}
+\author{Masiyuan Niu}
+\begin{abstract}
+Let \(\G_n\) be the lattice of normal-play short partizan game values born by day \(n\). We determine two invariants of \(\G_4\) raised in connection with a question of Aaron Siegel. Its order dimension is 99, and it has exactly forty Boolean intervals of that dimension. Its maximum companion longitude is 210. Precisely two games attain this value. They are companions of one another, both have birthday three, and both lie on the middle rank of \(\G_4\). We express dimension as a maximum of sums of widths on the preceding day and bound longitude by widths of a poset of companion orbits. Chain partitions and a short exhaustive search certify the bounds and the equality cases from the 1,474 published third-day game forms.
+\end{abstract}
+\begin{keyword}
+Short partizan game \sep Distributive lattice \sep Order dimension \sep Antichain \sep Companion
+\MSC[2020] 91A46 \sep 06D05 \sep 06A07
+\end{keyword}
+\end{frontmatter}
+\thispagestyle{plain}
+
+\section{Introduction}
+The short games of birthday at most \(n\) form a finite distributive lattice under the Conway order \cite{cpw}. Its size grows rapidly, but a description of its join-irreducibles in terms of the preceding day makes some questions about its order accessible \cite{fhw}. In problem E7 of Nowakowski's collection \cite[pp.~84--85]{now}, Aaron Siegel asks about the dimension of the fourth-day lattice and the greatest longitude of a game in it. We take dimension in the order-theoretic sense, the minimum number of chains in a product admitting an order embedding of the lattice. Longitude is defined using Siegel's companion involution \(X\mapsto X^\bullet\). It measures distance from the games fixed by that involution.
+
+The two extremal problems use different antichains. For dimension we seek an antichain in the poset of join-irreducibles of \(\G_4\). Its two parts are separated by a single game from \(\G_3\), so two widths of third-day subposets bound its size. For longitude the relevant objects are two-element companion orbits in \(\G_3\). A comparison set that contains exactly one element of each of several such orbits can do so only when those orbits form an antichain in an auxiliary order. In this problem a maximum orbit antichain gives necessary conditions on a game. Determining which of them can actually occur is what singles out \(h\) and \(h^\bullet\).
+
+\begin{theorem}\label{thm:main}
+The order dimension of \(\G_4\) is 99. It contains exactly forty intervals isomorphic to the lattice of subsets of a 99-element set. The maximum longitude in \(\G_4\) is 210 and the only games attaining it are
+\begin{align*}
+ h&=\bigl\{0,\{1\mid 0\}\ \bigm|\ 0,\{0\mid-1\}\bigr\},\\
+ h^\bullet&=\bigl\{*,\{1\mid *\}\ \bigm|\ *,\{*\mid-1\}\bigr\},
+ \qquad *=\{0\mid0\}.
+\end{align*}
+Both have birthday three and rank 1474 in \(\G_4\). The largest longitude among the other games is 209.
+\end{theorem}
+
+\section{Comparisons with games from the preceding day}\label{sec:profiles}
+In normal play Left and Right move alternately, and a player unable to move loses. A short partizan game form \(X=\{X^L\mid X^R\}\) specifies two finite sets of options and has a finite game tree. The form with no options has birthday zero. Otherwise the birthday is one more than the largest birthday of an option. The birthday of a game value is that of its canonical form \cite{conway}. Forms are compared recursively by
+\[
+ X\le Y\quad\Longleftrightarrow\quad
+ Y\not\le L\text{ for all }L\in X^L,\quad
+ R\not\le X\text{ for all }R\in Y^R .
+\]
+Equality means mutual comparison. Negation reverses the order by exchanging Left and Right and negating all options. The order on values of birthday at most \(n\) is denoted by \(\G_n\).
+
+Fix \(P=\G_n\). An ideal is a subset closed downward, a filter is a subset closed upward, and \(\Id(P)\) is the lattice of ideals ordered by inclusion. For \(X\in\G_{n+1}\) put
+\[
+ I_X=\{p\in P:p\le X\},\qquad F_X=\{p\in P:X\le p\}.
+\]
+An element of \(I_X\) is at most every element of \(F_X\). We use the following form of the preceding-day representation throughout.
+
+\begin{lemma}\label{lem:profiles}
+The profiles \((I_X,F_X)\) are exactly the pairs \((I,F)\) of an ideal and a filter of \(P\) satisfying \(i\le f\) for all \(i\in I\), \(f\in F\). They determine the order of the games by inclusion in \(I\) and reverse inclusion in \(F\).
+\end{lemma}
+\begin{proof}
+The two inclusions follow from \(X\le Y\). Conversely, suppose \(I_X\subseteq I_Y\) and \(F_Y\subseteq F_X\). Every canonical option of \(X\) or \(Y\) belongs to \(P\). If \(Y\le L\) for a left option of \(X\), then \(L\in F_X\), contradicting \(X\not\le L\). A right option \(R\) of \(Y\) with \(R\le X\) similarly gives \(R\in I_Y\), contradicting \(R\not\le Y\). The recursive comparison gives \(X\le Y\) and hence the profile map is injective.
+
+Taking maximal elements of \(I\) and minimal elements of \(F\) identifies candidate profiles with pairs of antichains \((B,T)\) satisfying \(b\le t\) across the pair. Wolfe and Fraser's correspondence counts the strictly separated pairs by the games of birthday exactly \(n+1\) \cite{wf,wolfe}. Allowing equality adds just \((\{p\},\{p\})\) for \(p\in P\), since a common element forces both antichains to be its singleton. Thus the finite target and domain of the injection have the same size.
+\end{proof}
+
+Define \(Q(P)\) to have two labelled copies \(L_p,U_p\) of \(P\), each in its original order. The only cross comparisons are
+\[
+ L_x<U_y\quad\Longleftrightarrow\quad y\not\le x .
+\]
+These relations are transitive with the orders in both copies. A profile corresponds to the ideal
+\begin{equation}\label{eq:ideal}
+ E_X=\{U_y:y\in I_X\}\,\cup\,\{L_x:x\notin F_X\}
+ \quad\text{in }Q(P).
+\end{equation}
+Indeed, including \(U_y\) excludes from \(F_X\) precisely those \(x\) with \(y\not\le x\) as required by that generator. This gives \(\G_{n+1}\cong\Id(Q(P))\), consistent with the two families of join-irreducibles in Fraser, Hirshberg and Wolfe \cite[Theorems~4--5]{fhw}. A cover of an ideal adds one point, so
+\begin{equation}\label{eq:rank}
+ \rk(X)=|E_X|=|P|+|I_X|-|F_X|.
+\end{equation}
+The ranks run from 0 to \(2|P|\). The order, the rank and the joins used below all refer to the indicated finite-day lattice.
+
+\section{Order dimension and the largest Boolean intervals}
+An antichain consists of mutually incomparable points. Write \(w(s)=\widthofposet(\dn s)\) for the maximum size of an antichain in the principal ideal of \(s\) in \(P\). The width of \(\up s\) is \(w(-s)\) by negation.
+
+\begin{proposition}\label{prop:dimension}
+For every \(n\ge0\),
+\[
+ \dim\G_{n+1}=\max_{s\in\G_n}\bigl(w(s)+w(-s)\bigr).
+\]
+This number is also the largest dimension of a Boolean interval in \(\G_{n+1}\).
+\end{proposition}
+\begin{proof}
+For a finite nonempty poset \(Q\) of width \(d\), Dilworth's theorem \cite{dilworth} supplies a partition into \(d\) chains. The prefix lengths of an ideal on these chains embed \(\Id(Q)\) in a product of \(d\) chains. Conversely a maximum antichain \(A\) of \(Q\) yields the Boolean interval \([\dn A\setminus A,\dn A]\) in \(\Id(Q)\). The Boolean lattice on \(d\) generators requires \(d\) chain coordinates. In an embedding, for each \(i\) some coordinate must put \(\{i\}\) strictly above its complement. One coordinate cannot do this for two indices \(i,j\), since \(\{i\}\subseteq[d]\setminus\{j\}\) and \(\{j\}\subseteq[d]\setminus\{i\}\). Thus \(\dim\Id(Q)=d\).
+
+For \(Q=Q(P)\), let \(B\) index the points of an antichain in the \(U\) copy and let \(T\) index those in the \(L\) copy. Within each copy the indices form an antichain, and the cross condition is \(b\le t\) for all \(b\in B,\ t\in T\). Hence \(\bigvee B\le\bigwedge T\), with the empty join and meet taken at the bottom and top. Any \(s\) in that interval separates the two sets, giving \(B\subseteq\dn s,\ T\subseteq\up s\). Conversely any two antichains in those respective scopes are compatible. Maximizing over \(s\) proves the formula.
+\end{proof}
+
+The column headed \(N(s)\) in Table~\ref{tab:widths} counts maximum antichains of \(\dn s\). The two maximizing separators are negatives of one another. No other separator reaches the width sum in the table. Section~\ref{sec:verification} describes how the covering chains and the exhaustive counts are checked.
+
+\begin{table}[ht]
+\centering
+\caption{Separators attaining the largest width sum in \(\G_3\).}\label{tab:widths}
+\begin{tabular}{rrrrr}\toprule
+\(\rk(s)\)&\(w(s)\)&\(w(-s)\)&\(N(s)\)&\(N(-s)\)\\ \midrule
+15&20&79&10&2\\
+29&79&20&2&10\\ \bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:widths} gives both an upper bound of 99 and antichains attaining it. For each separator there are \(20\) ways to obtain 99 generators. The set of separators of any one antichain is an interval. It cannot contain both maximizing separators, since an interval containing points of ranks 15 and 29 contains other points as well. Hence there are forty distinct maximum antichains.
+
+Finally, an interval \([E,F]\) in \(\Id(Q)\) is the ideal lattice of \(F\setminus E\), by deleting \(E\). It is Boolean precisely when this difference is an antichain. For a maximum antichain \(A\), each point outside \(A\) lies below or above a member of \(A\). In an interval with difference \(A\), every point strictly below a member must be in \(E\), and every point strictly above a member must be outside \(F\). Thus \(F=\dn A\) and \(E=F\setminus A\). Each of the forty antichains gives exactly one Boolean interval of dimension 99.
+
+\section{Longitude and its equality cases}\label{sec:longitude}
+For \(n\ge1\), Siegel's companion is an order-preserving involution on \(\G_n\) \cite[Sec.~3]{wolfe}. On canonical game forms it is given by the following recursion. Write \(A^\bullet,B^\bullet\) for the images of the left and right option sets. For \(X=\{A\mid B\}\),
+\[
+ X^\bullet=
+ \begin{cases}
+ * & X=0,\\
+ \{A^\bullet\cup\{0\}\mid B^\bullet\} & X>0,\\
+ \{A^\bullet\mid B^\bullet\cup\{0\}\} & X<0,\\
+ \{A^\bullet\mid B^\bullet\} & X\text{ is incomparable with }0 .
+ \end{cases}
+\]
+Here the resulting form is interpreted as a game value. In particular \(0^\bullet=*\) and \(*^\bullet=0\). Negation interchanges the positive and negative clauses and exchanges the option sets, so induction gives \((-X)^\bullet=-X^\bullet\). Write \(\tau X=X^\bullet\).
+
+For a game \(X\in\G_{n+1}\), Siegel defines its longitude by
+\[
+ \lon_{n+1}(X)=\rk(X\vee\tau X)-\rk(X).
+\]
+It is important to specify the ambient day even for a game born earlier, since both join and rank are taken in that day's lattice. Let \(J_X=-F_X\), an ideal of \(P=\G_n\). For an ideal \(D\) of \(P\), let \(e(D)\) count the two-element \(\tau\)-orbits with exactly one point in \(D\).
+
+\begin{lemma}\label{lem:split}
+For \(n\ge1\), \(\lon_{n+1}(X)=e(I_X)+e(J_X)\). It equals the minimum distance from \(X\) to a companion-fixed game in the undirected Hasse graph of \(\G_{n+1}\).
+\end{lemma}
+\begin{proof}
+The companion acts on both copies of \(P\) by \(p\mapsto\tau p\). In the ideal lattice of \eqref{eq:ideal}, the join of \(E_X\) and \(\tau E_X\) is their union. Its size increases by one for each two-element orbit split by \(E_X\). Complementation leaves the number of split orbits unchanged and negation commutes with \(\tau\). The contributions from the \(U\) and \(L\) copies are therefore \(e(I_X)\) and \(e(J_X)\).
+
+A cover changes one ideal membership. Every fixed ideal must change at least one membership on each split orbit. The union \(E_X\cup\tau E_X\) is fixed and is reached from \(E_X\) by adjoining the missing points in a linear extension. It attains the lower bound on distance.
+\end{proof}
+
+To bound \(e(D)\), form a poset \(\mathcal O\) on the two-element companion orbits in \(P\). For distinct orbits \(A,B\), put \(A<B\) if every point of \(A\) lies below every point of \(B\). For \(s\in P\) let \(\mathcal O_s\) be the induced order on orbits meeting \(\dn s\), and put \(v(s)=\widthofposet(\mathcal O_s)\).
+
+\begin{proposition}\label{prop:orbit}
+For a profile \((I,F)\) of \(X\), every separator \(\bigvee I\le s\le\bigwedge F\) gives
+\[
+ \lon_{n+1}(X)\le v(s)+v(-s).
+\]
+If equality holds, the orbits split by \(I\) and by \(-F\) form maximum antichains in \(\mathcal O_s\) and \(\mathcal O_{-s}\), respectively.
+\end{proposition}
+\begin{proof}
+The orbits split by any ideal \(D\) are pairwise incomparable in \(\mathcal O\). If \(A<B\) and \(D\) contains a point of \(B\), it contains both elements of \(A\). For a separator \(s\), the inclusions \(I\subseteq\dn s\) and \(-F\subseteq\dn(-s)\) give the two bounds separately. Add them using Lemma~\ref{lem:split}. Equality in the sum forces equality on each side.
+\end{proof}
+
+On day three there are 521 two-element orbits. Over all 1,474 separators the largest sum \(v(s)+v(-s)\) is 210. The game \(h\) of Theorem~\ref{thm:main} is a witness. Indeed \(h=-h\), so \(I_h=J_h=\dn h\). This principal ideal splits 105 orbits. Lemma~\ref{lem:split} gives longitude 210, and \eqref{eq:rank} gives rank 1474. The same follows for its companion. Their displayed forms are the canonical entries in the third-day catalogue and both have height three.
+
+\subsection{Why there are only two maximizers}
+To attain 210, a game must have a separator in Table~\ref{tab:orbits}. For each of those separators \(\mathcal O_s\) has a unique antichain of size \(v(s)\). Thus an ideal attaining \(v(s)\) must contain exactly one endpoint of every orbit in this particular antichain. The choice on one orbit can force choices on other orbits.
+
+\begin{table}[ht]
+\centering
+\caption{The ten separators with \(v(s)+v(-s)=210\). Here \(a_s\) counts ideals contained in \(\dn s\) that split all orbits in the unique maximum antichain of \(\mathcal O_s\).}\label{tab:orbits}
+\begin{tabular}{rrrrrr}\toprule
+\(\rk_{\G_3}(s)\)&\(v(s)\)&\(v(-s)\)&\(a_s\)&\(a_{-s}\)&Separators\\ \midrule
+16&44&166&1&0&2\\
+17&52&158&1&0&2\\
+22&105&105&1&1&2\\
+27&158&52&0&1&2\\
+28&166&44&0&1&2\\ \bottomrule
+\end{tabular}
+\end{table}
+
+For clarity, the search computing \(a_s\) has the following invariant. Maintain a set \(D\) forced into the ideal and a set \(V\) forced out. Initially \(D=\varnothing\) and \(V=P\setminus\dn s\). Orienting an orbit \(\{i,j\}\) towards \(i\) replaces the pair by
+\[
+ (D\cup\dn i,\ V\cup\up j).
+\]
+Discard the branch if the two sets intersect. A known inclusion or exclusion at either endpoint forces the orientation. Once these implications cease to change either set, branch on both orientations of any undecided orbit. Every admissible ideal follows exactly one branch. At a completed consistent branch, the admissible ideals are precisely the interval \([D,P\setminus V]\) in \(\Id(P)\), because both endpoints are ideals and every required split is fixed. The replay checks that these endpoints coincide in every surviving branch used in the table.
+
+For a fixed separator, the two sides may be chosen independently. In fact \(I\subseteq\dn s\) and \(J\subseteq\dn(-s)\) already imply \(i\le-j\) across \(I,J\). Thus a separator can yield a maximizer only when both \(a_s\) and \(a_{-s}\) are positive. Table~\ref{tab:orbits} leaves at most two profiles. The distinct games \(h\) and \(h^\bullet\) attain the bound, proving uniqueness.
+
+Distance to the fixed games changes by at most one along a cover, by the triangle inequality. The two maximizers lie on the same rank, so neither is a cover neighbour of the other. Any cover neighbour of \(h\) therefore has longitude exactly 209. Together with Proposition~\ref{prop:dimension} and Table~\ref{tab:widths} this proves Theorem~\ref{thm:main}.
+
+\section{Finite certificates and reproduction}\label{sec:verification}
+The calculation starts with the 1,474 third-day canonical forms in the ancillary data of Clow, Davies and McKay \cite{cdm}. It uses no fourth-day game counts. Conway comparison determines the order on the input. We check it also by inclusion of the 44-bit coordinates recording the join-irreducibles below each game \cite{fhw}. For each form, recursion on options gives the companion. Comparison in both directions identifies its unique catalogue entry. The resulting permutation is checked to preserve all principal ideals, commute with negation and square to the identity.
+
+The electronic certificate contains two chain partitions per third-day point \(s\), one for \(\dn s\) and one for \(\mathcal O_s\). It was generated by bipartite matching on the strict order. Replaying the proof only requires testing that each part is a chain, that the parts are disjoint, and that their union equals the stated scope. The numbers of chains give upper bounds for the widths at every separator. At a separator attaining the largest sum of bounds we enumerate the antichains meeting every chain exactly once. A search chooses one point on a remaining chain and removes its comparable points from the other chains. It abandons that choice if a chain becomes empty. Every maximum-size transversal occurs once. Nonempty enumerations at the candidate separators certify their widths, while the upper bounds already exclude all other separators. The resulting counts give Table~\ref{tab:widths} and the unique orbit antichains used in Table~\ref{tab:orbits}. The Python replay also checks the displayed forms and reconstructs the two extremal profiles.
+
+A second calculation uses the full 2,948-point order \(Q(\G_3)\). A maximum flow yields a verified covering by 99 chains. Enumerating incomparable transversals gives forty antichains of size 99. For longitude, assign a bit \(b_u\) to every generator and impose \(b_v\le b_u\) whenever \(u<v\) is a cover. Maximize the sum of \(|b_u-b_{\tau u}|\) over unordered two-element orbits. These are exactly the ideal constraints and the objective of Lemma~\ref{lem:split}. The integer solver returns a feasible ideal and a matching objective bound of 210. A second solve excludes each old value \(p\in\{h,h^\bullet\}\) by imposing \(b_{U_p}\le b_{L_p}\). Indeed \(X=p\) is equivalent to \(p\in I_X\cap F_X\), which by \eqref{eq:ideal} is the single forbidden bit pattern \((b_{U_p},b_{L_p})=(1,0)\). The optimal value and bound then both equal 209. The two calculations share the third-day order and use different extremal searches.
+
+On an Intel Core i5-12600KF with Python 3.13, the certificate replay took 1.50 seconds of elapsed time. The full-order check, using OR-Tools 9.15 with four search workers for the integer models, took 24.02 seconds elapsed and 48.27 seconds of process CPU time. These measurements start with the local third-day data and exclude certificate generation.
+
+\section*{Data and software}
+The \href{https://github.com/My-Nlll/combinatorial-game-theory/tree/main/day-four-geometry}{electronic supplement} contains the compressed chain partitions, the replay program, and instructions for regenerating the certificate and repeating the full-order check. The certificate replay uses the Python standard library and the shared reader for the published game forms.
+
+\section*{Use of AI tools}
+OpenAI's ChatGPT and Codex assisted with the proofs, verification software, numerical experiments and preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{cpw} D. Calistrate, M. Paulhus and D. Wolfe, \href{https://doi.org/10.1017/9781316135167.003}{On the lattice structure of finite games}, in \emph{More Games of No Chance}, MSRI Publ. 42, Cambridge University Press, 2002, 25--30.
+\bibitem{fhw} W. Fraser, S. Hirshberg and D. Wolfe, \href{https://doi.org/10.5281/zenodo.7948562}{The structure of the distributive lattice of games born by day \(n\)}, \emph{Integers} 5 (2005), no.~2, A06.
+\bibitem{now} R. J. Nowakowski, \href{https://doi.org/10.1017/9781009565486.005}{Unsolved problems in combinatorial games}, in \emph{Games of No Chance 6}, MSRI Publ. 71, Cambridge University Press, 2025, 55--98.
+\bibitem{conway} J. H. Conway, \emph{On Numbers and Games}, Academic Press, 1976.
+\bibitem{wf} D. Wolfe and W. Fraser, \href{https://doi.org/10.1016/j.tcs.2003.05.001}{Counting the number of games}, \emph{Theoret. Comput. Sci.} 313 (2004), 527--532.
+\bibitem{wolfe} D. Wolfe, \href{https://doi.org/10.1017/CBO9780511807251.005}{On day \(n\)}, in \emph{Games of No Chance 3}, MSRI Publ. 56, Cambridge University Press, 2009, 125--132.
+\bibitem{dilworth} R. P. Dilworth, \href{https://doi.org/10.2307/1969503}{A decomposition theorem for partially ordered sets}, \emph{Ann. of Math.} (2) 51 (1950), 161--166.
+\bibitem{cdm} A. Clow, A. Davies and N. A. McKay, \href{https://arxiv.org/abs/2505.06206v1}{Constructing all birthday 3 games as digraphs}, arXiv:2505.06206v1 (2025), with ancillary game forms.
+\end{thebibliography}
+\end{document}

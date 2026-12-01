@@ -19,6 +19,7 @@ from traces import easy_masks, plan
 SOURCE = Path(__file__).resolve().parents[1]/"compute/restart_exact/ideal_bag_dp.cpp"
 CUTOFF = 270
 BATCH = 12
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
 def stamp():
@@ -36,7 +37,7 @@ def host():
     if "cpu.max" not in limits and (cg/"cpu/cpu.cfs_quota_us").is_file():
         limits["cpu.max"]=" ".join((cg/"cpu"/name).read_text().strip() for name in ("cpu.cfs_quota_us","cpu.cfs_period_us"))
     return {"cpu_model":model,"system":platform.platform(),"python":platform.python_version(),
-            "compiler":subprocess.check_output(["g++","--version"],text=True).splitlines()[0],
+            "compiler":subprocess.check_output(["g++","--version"],text=True,creationflags=NO_WINDOW).splitlines()[0],
             "libraries":{n:importlib.metadata.version(n) for n in ("igraph","python-flint")},
             **limits}
 
@@ -46,14 +47,14 @@ def compile_binaries(folder):
     paths = [folder/("planner"+suffix),folder/("worker"+suffix)]
     flags = ["-O3","-march=native","-std=c++17","-DG4_CHECK_COUNTS","-DG4_AUDIT_CHAINS"]
     for exe,extra in zip(paths,([],["-DG4_MAX_VERTICES=320"])):
-        subprocess.run(["g++",*flags,*extra,str(SOURCE),"-o",str(exe)],check=True)
+        subprocess.run(["g++",*flags,*extra,str(SOURCE),"-o",str(exe)],check=True,creationflags=NO_WINDOW)
     return paths
 
 
 def easy_counts(p, worker):
     masks = easy_masks(p)
     payload = "".join(f"{i} {p.payload(m)}" for i,m in enumerate(masks))
-    lines = subprocess.check_output([str(worker),"--stream"],input=payload,text=True).splitlines()
+    lines = subprocess.check_output([str(worker),"--stream"],input=payload,text=True,creationflags=NO_WINDOW).splitlines()
     values = {}
     for i,line in enumerate(lines):
         key,value,work = map(int,line.split())
@@ -68,7 +69,7 @@ def easy_counts(p, worker):
 def pack(planner, path, size):
     if size<=CUTOFF:
         return [(b"f"*(size//4) + (format((1<<(size%4))-1,"x").encode() if size%4 else b"")) or b"0"]
-    raw = subprocess.check_output([str(planner),str(path),"frontier-pack",str(CUTOFF)])
+    raw = subprocess.check_output([str(planner),str(path),"frontier-pack",str(CUTOFF)],creationflags=NO_WINDOW)
     rows = raw.splitlines()
     if not rows or any(len(m)!=(size+3)//4 for m in rows):
         raise ValueError("invalid outer partition")
@@ -77,7 +78,7 @@ def pack(planner, path, size):
 
 def count_batch(worker, path, r, tasks):
     data = b"".join(str(i).encode()+b" "+m+b"\n" for i,m in tasks)
-    lines = subprocess.check_output([str(worker),str(path),"batch-leaves"],input=data).splitlines()
+    lines = subprocess.check_output([str(worker),str(path),"batch-leaves"],input=data,creationflags=NO_WINDOW).splitlines()
     if len(lines)!=len(tasks):
         raise ValueError("incomplete batch")
     records = []

@@ -7,7 +7,7 @@ from pathlib import Path
 from collections import Counter
 from evaluate import read, write
 from order import Order, bits
-from run import CUTOFF, compile_binaries, easy_counts, pack
+from run import CUTOFF, NO_WINDOW, compile_binaries, easy_counts, pack
 from traces import companion
 
 
@@ -48,7 +48,7 @@ def benchmark(fixed, multi):
             manageable=[h for h in sorted(d) if int(h,16).bit_count()<=CUTOFF]
             payload="".join(f"{i} {p.payload(int(h,16))}" for i,h in enumerate(manageable))
             start=time.perf_counter()
-            result=subprocess.check_output([str(worker),"--stream"],input=payload,text=True)
+            result=subprocess.check_output([str(worker),"--stream"],input=payload,text=True,creationflags=NO_WINDOW)
             changes.append({"total":len(d),"whole_counts":len(result.splitlines()),
                             "bag_rows":sum(int(l.split()[2]) for l in result.splitlines()),
                             "seconds":time.perf_counter()-start,"sizes":sorted(int(h,16).bit_count() for h in d)})
@@ -64,7 +64,7 @@ def benchmark(fixed, multi):
         outputs=[]
         for j in (0,1,1,0):
             start=time.perf_counter()
-            out=subprocess.check_output([str((planner,worker)[j]),str(root),"batch-leaves"],input=payload)
+            out=subprocess.check_output([str((planner,worker)[j]),str(root),"batch-leaves"],input=payload,creationflags=NO_WINDOW)
             timings[j].append(time.perf_counter()-start)
             outputs.append(out)
         if len(set(outputs))!=1:

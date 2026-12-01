@@ -1,8 +1,18 @@
 # Reproducing the computation
 
+Run `python -B programs/independent/outcome_tests.py` to reproduce the bounds on adaptive outcome tests, two exact day-five longitudes, the change of outcome on adding a star, and the count of fixed games nearest to the extremal pair. The [derivations](../evidence/independent/outcome-tests.md) give the fixed-test theorem and the proof of uniqueness.
+
+Run `python -B programs/independent/geometry.py` to verify the day-four order dimension 99, the forty largest Boolean intervals, and the maximum companion longitude 210. The [proofs and reproduction notes](../evidence/independent/dimension-longitude.md) also locate the intervals in the archived census and derive a day-five dimension bound.
+
+For a separate check on the full 2,948-element generator order, install `ortools` (tested with 9.15.6755) and run `python -B ../day-four-geometry/global_check.py`. It obtains a global chain partition by maximum flow, enumerates its incomparable transversals, and solves a Boolean optimization problem for longitude.
+
+Run `python -B programs/independent/middle_level.py` to verify in both archives that the day-four rank sizes are not unimodal. The [proof and certificate](../evidence/independent/middle-level.md) give the central upper bound and the larger off-centre levels.
+
+Run `python -B programs/independent/outcomes.py` to derive the day-four outcome counts, the number of values fixed by negation and a lower bound for day five from the archived join masses. The [derivation](../evidence/independent/derived-counts.md) includes the small-day comparisons and the width certificate.
+
 ### Fresh computation from the published day-three games
 
-Use Python 3.12 or 3.13, GNU C++17 and the Python packages `igraph==1.0.0` and `python-flint==0.9.0`. Run these commands from the repository root with an empty shard directory.
+Use Python 3.12 or 3.13, GNU C++17 and the Python packages `igraph==1.0.0` and `python-flint==0.9.0`. Run these commands from the `day-four-enumeration/` directory with an empty shard directory.
 
 ```sh
 python -m pip install igraph==1.0.0 python-flint==0.9.0
@@ -26,7 +36,7 @@ To repeat the trace comparison, run `traces.py fixed fixed.gz` and `traces.py mu
 
 The command-line entry point is [reproduce.py](reproduce.py). The archived replay requires Python 3.10+ and its standard library. Fresh numerical runs also require GNU C++17 with libstdc++, `unsigned __int128` and GNU bitset operations (GCC 14.2 was tested). The resumable launcher uses Bash and SQLite through Python.
 
-Run these from the repository root.
+Run these from the `day-four-enumeration/` directory.
 
 | Command following `python -B programs/reproduce.py` | What it does |
 |---|---|

@@ -6,7 +6,7 @@ import tempfile
 
 from native import Native
 from order import Order, bits
-from run import compile_binaries, pack, count_batch
+from run import NO_WINDOW, compile_binaries, pack, count_batch
 
 
 def main():
@@ -44,9 +44,9 @@ def main():
             m=p.core(n,n)[0]
             path=folder/"root.in"
             path.write_text(p.payload(m),encoding="ascii")
-            masks=subprocess.check_output([str(planner),str(path),"frontier-pack","12"]).splitlines()
+            masks=subprocess.check_output([str(planner),str(path),"frontier-pack","12"],creationflags=NO_WINDOW).splitlines()
             answers=count_batch(worker,path,0,list(enumerate(masks)))
-            baseline=subprocess.check_output([str(planner),"--stream"],input="x "+p.payload(m),text=True)
+            baseline=subprocess.check_output([str(planner),"--stream"],input="x "+p.payload(m),text=True,creationflags=NO_WINDOW)
             assert sum(int(x[2]) for x in answers)==int(baseline.split()[1])
     print(f"PASS external order, {len(pairs)} native profiles, {cases} exhaustive trace identities, packed C++ worker.")
 
