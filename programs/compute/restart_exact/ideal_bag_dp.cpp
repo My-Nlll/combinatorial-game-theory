@@ -37,7 +37,10 @@ static inline void multiply_count(Count& product, Count factor) {
 #endif
 }
 using Clock = std::chrono::steady_clock;
-constexpr int MAX_VERTICES = 1024;
+#ifndef G4_MAX_VERTICES
+#define G4_MAX_VERTICES 1024
+#endif
+constexpr int MAX_VERTICES = G4_MAX_VERTICES;
 using Mask = std::bitset<MAX_VERTICES>;
 static int pop(bits64 x) { return __builtin_popcountll(x); }
 static double elapsed(Clock::time_point start) { return std::chrono::duration<double>(Clock::now() - start).count(); }
@@ -56,6 +59,10 @@ struct Poset {
     std::vector<bits64> code;
     std::vector<int> rank;
     std::vector<Mask> down,up,adj;
+    explicit Poset(std::vector<bits64> sorted): n(sorted.size()),code(std::move(sorted)) {
+        if(n>MAX_VERTICES) throw std::runtime_error("leaf exceeds word capacity");
+        construct();
+    }
     explicit Poset(std::istream& in) {
         int chain;
         if (!(in>>q>>n>>offset>>chain) || n<0 || n>MAX_VERTICES || chain<0 || chain>44)
@@ -554,15 +561,74 @@ static void global_frontier(std::istream& in,int cutoff) {
              <<" signed_zero "<<zero<<" active "<<orbit.size()-zero<<" max_multiplicity "<<peak
              <<" elapsed_s "<<elapsed(started)<<"\n";
 }
+// The clean run streams leaf inputs to persistent worker processes. Only
+// completed counts are emitted, with the caller's task ID on every line.
+static void count_stream() {
+    std::string task;
+    while (std::cin >> task) {
+        Poset p(std::cin);
+        Hybrid solver(p,std::numeric_limits<double>::infinity(),100000,1400000,"fill",12);
+        Count answer=solver.run();
+        std::cout << task << " " << decimal(answer) << " " << solver.stat.total_rows << '\n';
+    }
+    if (!std::cin.eof()) throw std::runtime_error("invalid task stream");
+}
+
+static void batch_leaves(std::istream& input) {
+    int root_id, n, offset, chain;
+    if(!(input>>root_id>>n>>offset>>chain) || n<0 || n>1474 || chain!=0)
+        throw std::runtime_error("invalid root coordinate file");
+    std::vector<bits64> coordinates(n);
+    for(auto& x:coordinates) if(!(input>>x)) throw std::runtime_error("short root");
+    std::sort(coordinates.begin(),coordinates.end(),[](auto a,auto b){
+        return pop(a)==pop(b)?a<b:pop(a)<pop(b);
+    });
+    std::string hex; unsigned long long id;
+    while(std::cin>>id) {
+        if(!(std::cin>>hex) || hex.size()!=std::size_t((n+3)/4) + (n==0))
+            throw std::runtime_error("invalid leaf mask length");
+        std::vector<bits64> selected;
+        for(std::size_t i=0;i<hex.size();++i) {
+            char c=hex[i];
+            int nibble=c>='0'&&c<='9'?c-'0':c>='a'&&c<='f'?c-'a'+10:-1;
+            if(nibble<0) throw std::runtime_error("invalid leaf mask");
+            for(int b=0;b<4;++b) if(nibble&(1<<b))
+                selected.push_back(coordinates.at(4*i+b));
+        }
+        Poset leaf(std::move(selected));
+        Hybrid solver(leaf,std::numeric_limits<double>::infinity(),100000,1400000,"fill",12);
+        auto value=solver.run();
+        std::cout<<id<<" "<<decimal(value)<<" "<<solver.stat.total_rows<<'\n';
+    }
+    if(!std::cin.eof()) throw std::runtime_error("invalid leaf ID");
+}
+
 int main(int argc,char**argv) {
     if(argc<2 || argc>8) {std::cerr<<"usage: ideal_bag_dp INPUT [row_cap [order [mode [total_cap [shortlist [seconds]]]]]]\n";return 2;}
     try {
+        if(std::string(argv[1])=="--stream") {count_stream();return 0;}
         std::ifstream f(argv[1]);
+        if(argc==3 && std::string(argv[2])=="batch-leaves") {batch_leaves(f);return 0;}
         if(argc>=4 && std::string(argv[2])=="global-frontier") {
             int cutoff=std::stoi(argv[3]);if(cutoff<1) throw std::runtime_error("invalid frontier cutoff");
             global_frontier(f,cutoff);return 0;
         }
         Poset p(f);
+        if(argc==4 && std::string(argv[2])=="frontier-pack") {
+            const int cutoff=std::stoi(argv[3]);
+            if(cutoff<1) throw std::runtime_error("invalid frontier cutoff");
+            Hybrid solver(p,0.,0,0,"fill",1);
+            solver.stream_frontier(cutoff,false,[&](const Mask& s){
+                std::string hex(std::max(1,(p.n+3)/4),'0');
+                for(int i=0;i<p.n;i+=4) {
+                    unsigned nibble=0;
+                    for(int b=0;b<4 && i+b<p.n;++b) if(s[i+b]) nibble|=1u<<b;
+                    hex[i/4]="0123456789abcdef"[nibble];
+                }
+                std::cout<<hex<<'\n';
+            });
+            return 0;
+        }
         if(argc>=4 && (std::string(argv[2])=="frontier" || std::string(argv[2])=="peel-frontier")) {
             int cutoff=std::stoi(argv[3]);if(cutoff<1) throw std::runtime_error("invalid frontier cutoff");
             std::vector<int> sample;
