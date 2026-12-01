@@ -30,10 +30,15 @@ def host():
     model = next((l.split(":",1)[1].strip() for l in cpu.read_text().splitlines()
                   if l.startswith("model name")),None) if cpu.exists() else platform.processor()
     cg = Path("/sys/fs/cgroup")
+    limits={n:(cg/n).read_text().strip() for n in ("cpu.max","memory.max","memory.peak") if (cg/n).is_file()}
+    for key,name in (("memory.max","memory/memory.limit_in_bytes"),("memory.peak","memory/memory.max_usage_in_bytes")):
+        if key not in limits and (cg/name).is_file(): limits[key]=(cg/name).read_text().strip()
+    if "cpu.max" not in limits and (cg/"cpu/cpu.cfs_quota_us").is_file():
+        limits["cpu.max"]=" ".join((cg/"cpu"/name).read_text().strip() for name in ("cpu.cfs_quota_us","cpu.cfs_period_us"))
     return {"cpu_model":model,"system":platform.platform(),"python":platform.python_version(),
             "compiler":subprocess.check_output(["g++","--version"],text=True).splitlines()[0],
             "libraries":{n:importlib.metadata.version(n) for n in ("igraph","python-flint")},
-            **{n:(cg/n).read_text().strip() for n in ("cpu.max","memory.max","memory.peak") if (cg/n).is_file()}}
+            **limits}
 
 
 def compile_binaries(folder):
@@ -84,7 +89,7 @@ def count_batch(worker, path, r, tasks):
     return records
 
 
-def run(out, workers, shard, shards, mode):
+def run(out, workers, shard, shards, mode, carry=None):
     out.mkdir(parents=True,exist_ok=True)
     if list(out.iterdir()):
         raise ValueError("the independent run requires an empty destination")
@@ -92,6 +97,15 @@ def run(out, workers, shard, shards, mode):
     cpu0 = os.times()
     info = {"start_utc":stamp(),"workers":workers,"shard":shard,"shards":shards,"mode":mode,
             "cutoff":CUTOFF,"batch":BATCH,"host":host()}
+    skipped={}
+    prior_pages=prior_received=0
+    if carry is not None:
+        if (carry["shard"],carry["shards"],carry["batch"],carry["cutoff"])!=(shard,shards,BATCH,CUTOFF):
+            raise ValueError("checkpoint partition differs")
+        prior_pages,prior_received=carry["pages"],carry["received"]
+        skipped={int(r):int(v,16) for r,v in carry["finished_batches"].items()}
+        info["carried_pages"],info["carried_values"]=prior_pages,prior_received
+        write(out/"carry.json.gz",carry)
     write(out/"start.json",info)
     with tempfile.TemporaryDirectory(prefix="day4-fresh-") as temp:
         tmp = Path(temp)
@@ -106,7 +120,9 @@ def run(out, workers, shard, shards, mode):
         write(out/"basis.json.gz",basis)
         t = time.monotonic()
         catalogue = []
+        skipped_values=0
         def batches():
+            nonlocal skipped_values
             for r,(_,hexmask,_) in enumerate(basis["measured"]):
                 if hexmask in easy:
                     catalogue.append(0)
@@ -118,8 +134,11 @@ def run(out, workers, shard, shards, mode):
                 catalogue.append(len(leaves))
                 for start in range(0,len(leaves),BATCH):
                     if (r+start//BATCH)%shards==shard:
+                        if (skipped.get(r,0)>>(start//BATCH))&1:
+                            skipped_values+=min(BATCH,len(leaves)-start)
+                            continue
                         yield path,r,list(enumerate(leaves[start:start+BATCH],start))
-        pages,received,pending,buffer = 0,0,set(),[]
+        pages,received,pending,buffer = prior_pages,prior_received,set(),[]
         def flush():
             nonlocal pages,received
             if buffer:
@@ -148,6 +167,8 @@ def run(out, workers, shard, shards, mode):
                     flush()
                     last=time.monotonic()
             flush()
+        if skipped_values!=prior_received:
+            raise ValueError("checkpoint skip count differs from the regenerated catalogue")
         write(out/"catalogue.json",catalogue)
         info["count_seconds"] = time.monotonic()-t
     cpu = os.times()
@@ -164,7 +185,8 @@ if __name__=="__main__":
     cli.add_argument("--shard",type=int,default=0)
     cli.add_argument("--shards",type=int,default=1)
     cli.add_argument("--mode",choices=("fixed","multi"),default="fixed")
+    cli.add_argument("--carry",type=Path,help="completed batch positions from this independent run")
     args=cli.parse_args()
     if not 0<=args.shard<args.shards or args.workers<1:
         cli.error("invalid worker or shard count")
-    run(args.out,args.workers,args.shard,args.shards,args.mode)
+    run(args.out,args.workers,args.shard,args.shards,args.mode,read(args.carry) if args.carry else None)

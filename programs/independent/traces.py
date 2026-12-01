@@ -67,7 +67,7 @@ def easy_masks(p):
     return sorted({m for q in range(p.n) if (m:=p.core(q,q)[0]).bit_count() <= 96})
 
 
-def plan(mode, easy=()):
+def plan(mode, easy=(), candidates=None):
     started = perf_counter()
     p = Order()
     tau = companion(p)
@@ -143,6 +143,8 @@ def plan(mode, easy=()):
         left = min(bymask[base],key=lambda t:((p.up[t[0]]&p.down[t[1]]).bit_count(),t))
         for mask in group:
             for right in bymask[mask]:
+                if candidates is not None and left[:2]!=right[:2]:
+                    candidates["equalities"].append([*left[:2],*right[:2]])
                 if basis.insert(row(*left[:2]) ^ row(*right[:2])):
                     mapping, reverse = matches(p,base,mask) if base != mask else (None,False)
                     free.append([left,right,mapping,reverse])
@@ -150,6 +152,8 @@ def plan(mode, easy=()):
             options.append((base not in easy,difficulty(base),left,base))
     measured = []
     for _,score,t,mask in sorted(options):
+        if candidates is not None:
+            candidates["measurements"].append([*t[:2],hex(mask)])
         if basis.insert(row(*t[:2])):
             measured.append([t,hex(mask),score])
     if len(basis.rows) != len(reps):

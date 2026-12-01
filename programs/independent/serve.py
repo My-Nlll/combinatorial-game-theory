@@ -2,6 +2,8 @@
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import hmac
+import gzip
+import base64
 import json
 import os
 from pathlib import Path
@@ -9,12 +11,13 @@ import re
 import subprocess
 import sys
 import threading
+import time
 import traceback
 
 ROOT=Path.cwd()
 OUT=ROOT/"output"
 TOKEN=os.environ["EVIDENCE_TOKEN"]
-PUBLIC=re.compile(r"(?:start|progress|catalogue|complete|error)\.json|(?:basis|easy|page-\d+)\.json\.gz")
+PUBLIC=re.compile(r"(?:start|progress|catalogue|complete|error)\.json|(?:carry|basis|easy|page-\d+)\.json\.gz")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -49,7 +52,13 @@ def compute():
         subprocess.run([sys.executable,"-m","pip","install","--disable-pip-version-check","--quiet",
                         "igraph==1.0.0","python-flint==0.9.0"],check=True)
         from run import run
-        run(OUT,int(os.environ["WORKERS"]),int(os.environ["SHARD"]),int(os.environ["SHARDS"]),"fixed")
+        packed=os.environ.pop("DAY4_CONTINUE",None)
+        carry=json.loads(gzip.decompress(base64.b64decode(packed))) if packed else None
+        if os.environ.get("DAY4_WAIT_FOR_CARRY"):
+            (ROOT/"ready").touch()
+            while not (ROOT/"carry-start.json").exists(): time.sleep(1)
+            carry=json.loads((ROOT/"carry-start.json").read_bytes())
+        run(OUT,int(os.environ["WORKERS"]),int(os.environ["SHARD"]),int(os.environ["SHARDS"]),"fixed",carry)
     except BaseException:
         OUT.mkdir(exist_ok=True)
         tmp=OUT/"error.tmp"
