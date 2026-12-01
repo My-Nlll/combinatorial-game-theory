@@ -1,5 +1,29 @@
 # Reproducing the computation
 
+### Fresh computation from the published day-three games
+
+Use Python 3.12 or 3.13, GNU C++17 and the Python packages `igraph==1.0.0` and `python-flint==0.9.0`. Run these commands from the repository root with an empty shard directory.
+
+```sh
+python -m pip install igraph==1.0.0 python-flint==0.9.0
+python -B programs/independent/check.py
+python -B programs/independent/run.py work-independent/shard-0 --workers 32
+python -B programs/independent/merge.py work-independent work-independent/shard-0
+python -B programs/independent/compare.py work-independent/results.json.gz
+```
+
+For two machines, run the counting command on each with `--shards 2 --shard 0` or `--shards 2 --shard 1`, respectively, then pass their two output directories in order to the merge command. The [input and file guide](../evidence/independent/README.md) documents the evidence. To replay the published second computation, pass `evidence/independent/run/shard-0` and `evidence/independent/run/shard-1` to the merge command, choosing a separate output directory.
+
+The independent runner counts the small kernels first, constructs the interval equations from the new order, selects a full-rank basis and evaluates the remaining induced subposets. Native C++ code profiles the trace residuals, builds their covers, verifies chain splits and counts leaves. BLISS in igraph canonicalizes the directed cover graphs. FLINT solves the system exactly over the rationals. Python coordinates batches and records results.
+
+An interrupted or transferred shard can retain complete pages from the current run. Given its saved progress and the regenerated leaf catalogue, `checkpoint.py SHARD CATALOGUE CARRY.json.gz` checks all page indices and emits the completed batch positions. Run the same shard in an empty directory with `--carry CARRY.json.gz`; new page numbering starts after the retained prefix. A complete fresh execution uses the commands above.
+
+The final three roots of shard 0 were distributed to three auxiliary hosts. `tail_worker.py` reconstructs the selected root and evaluates the assigned batches. `tail_gate.py` checks the indices and packed leaf masks before returning those values to the running primary collector. The regular two-shard command evaluates precisely the same leaves on its own hosts.
+
+To repeat the trace comparison, run `traces.py fixed fixed.gz` and `traces.py multi multi.gz` from `programs/independent`, then `benchmark.py fixed.gz multi.gz study.json` with the same interpreter. Pass `--catalogue ../../evidence/independent/run/shard-0/catalogue.json` to check the coverage of the largest roots by the targeted search. Run `rational_study.py fixed fixed-rank.json` and `rational_study.py multi multi-rank.json` to test every candidate against the exact rational span. The Runpod scripts use the authenticated Runpod MCP connection of the local Codex CLI. The repository owner's Windows collector retrieves the two shards, releases the instances and performs the manuscript update and GitHub publication after verification.
+
+### First enumeration
+
 The command-line entry point is [reproduce.py](reproduce.py). The archived replay requires Python 3.10+ and its standard library. Fresh numerical runs also require GNU C++17 with libstdc++, `unsigned __int128` and GNU bitset operations (GCC 14.2 was tested). The resumable launcher uses Bash and SQLite through Python.
 
 Run these from the repository root.

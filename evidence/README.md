@@ -1,5 +1,7 @@
 # Data accompanying the enumeration
 
+This page describes the first enumeration. The [independent experiment](independent/README.md) has its own published input, basis, leaf records and resource measurements.
+
 The [answer table](full-s818/exact-results.json) stores large integers as decimal strings. `g4` counts values of birthday at most four. `a_G3` includes the empty antichain. In the production vertex order 0 through 1473, `join_masses[q]` counts nonempty antichains with join `q`, and `D[q]` counts antichains below `q`. The filter count at `q` is `D[negation[q]]`. Each of the 231 entries of `target_counts` gives the root index, trimmed count and full join mass.
 
 | Input or record | Use |
@@ -15,4 +17,26 @@ The [answer table](full-s818/exact-results.json) stores large integers as decima
 | [Original numerical sample](full-s818/independent-leaf-sample.json), [final catalogue audit](full-s818/catalogue-audit.json) | The first selection covered 62 roots. The second covers all 177 decomposed roots. Its rows give catalogue size, multiplicity sum and each attempted independent count as `[leaf_id, vertices, answer]`. One selection overlaps. |
 | [Implementation comparison](full-s818/implementation-comparison.json) | Identical compiler flags and algorithm settings on a 737-vertex input, with counts, work metrics and three alternating timings per build. |
 
-The final audit regenerated every outer partition and checked its chain-prefix residuals. Only two early archives contain a digest of the ordered vertex lists. For the others the leaf assignments are recovered using the deterministic production planner, the original indexing and the archived counts. The numerical checks on selected leaves use a different state transition. The replay and the fresh audit are separate commands in the [program guide](../programs/README.md).
+## Leaf counts and coverage
+
+Each leaf array belongs to a single root and uses the production planner's leaf order. The first 115 complete arrays account for 53,117 positions. The remaining 62 arrays account for 393,878 positions, of which 1,517 had already been evaluated. Two groups of 32 workers supplied the other 392,361 values, splitting each root by the parity of the leaf index. The replay checks that each missing index occurs once and compares each merged array with its archived copy. For example, root 528 has 17,014 leaves with weighted sum 22,562,981,016,207,174,491,862,769,125,150. Removing its one universally comparable vertex gives a trimmed count one smaller.
+
+The outer partition used a cutoff of 270 vertices. For each remaining connected problem that also had connected incomparability graph, the production counter constructed the Hasse graph of the induced order. At each elimination step it chose a vertex introducing the fewest fill edges among up to 12 lowest-degree candidates. It estimated the number of feasible assignments of each bag before evaluating the tables. A bag exceeding 100,000 assignments or a total exceeding 1,400,000 prompted another chain split. A timeout could also trigger a single-vertex split. A refined count entered the array only after both branches had exact answers. The formulas for the component counts, the chain split and the separator tables are in Section 4 of the [paper](../paper/games-by-day-four.pdf).
+
+For each of the 177 decomposed roots the final audit regenerated the outer partition. It checked that each pivot chain was strict and tested membership of every prefix residual directly using the 44-bit coordinates. It checked the lengths, multiplicities and weighted totals of all 446,995 positions. Each position had multiplicity one. Two early archives also contain a digest of the ordered vertex lists. The other arrays use the deterministic planner to recover the vertex set at each index.
+
+## Numerical cross-checks
+
+The second counter sweeps a frontier of the Hasse graph. It shares the input order with the production counter and uses different state transitions. The original sample reproduced 120 values across the last 62 roots. The catalogue audit selected one nonempty leaf per decomposed root, giving priority to sizes nearest 96 vertices and breaking ties by index. The 177 first choices all completed, with sizes between 73 and 129. One position occurred in both samples, giving 296 distinct numerical comparisons. The selection was deterministic. On the five-point tests, both counters agreed with enumeration of all 32 subsets for each of the 357 partial orders admitting the prescribed linear extension.
+
+The direct, overflow-checked recount covered the 994 known masses and 54 whole-kernel inputs, comprising 1,048 entries on 1,010 distinct vertex sets. The 16 trace constants and the two block counts used to bound the integer range were also recounted.
+
+## Checking each reconstructed mass
+
+Identify a point $q$ with its ideal $I_q$ in the poset of 44 join-irreducibles, and let $M_q$ be the set of maximal members of $I_q$. For $S\subseteq M_q$ let $q_S$ be the point whose coordinate is $I_q\setminus S$. Deleting maximal elements leaves an ideal. The verification uses
+
+$$
+\nu(q)=\sum_{S\subseteq M_q}(-1)^{|S|}D(q_S)-\mathbf{1}_{q=\bot}.
+$$
+
+An antichain below $q$ with join strictly below $q$ misses at least one member of $M_q$ in its join coordinate. Missing every member of $S$ is equivalent to lying below $q_S$. Inclusion–exclusion thus selects the antichains with join $q$, provisionally assigning the empty antichain to the bottom. The last term removes it. The verifier applies this test to all 1,474 entries and compares the global sums with their affine evaluations. The [program guide](../programs/README.md) gives separate commands for replaying the archive and for fresh numerical counts.

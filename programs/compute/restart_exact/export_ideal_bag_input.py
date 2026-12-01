@@ -11,7 +11,7 @@ from functools import reduce
 from operator import and_, or_
 from pathlib import Path
 
-from compute.common import ROOT, iter_bits, read_order
+from compute.common import INTERFACE, ROOT, iter_bits, read_order
 from compute.join_histogram.common import ORDER, load_ideal_masks
 
 
@@ -47,7 +47,7 @@ def main() -> None:
             parser.error("--at-most applies to a single target")
         pilot = set(target["pilot_target_ids"])
         rows = [r for r in target["targets"] if r[0] not in pilot]
-        sym = json.loads((ROOT / "data/interface/structure.json").read_text())["symmetry"]
+        sym = json.loads((INTERFACE / "structure.json").read_text())["symmetry"]
         with args.output.open("w", encoding="ascii", newline="\n") as out:
             print(len(coords), len(rows), file=out)
             for i, x in enumerate(coords):

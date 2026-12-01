@@ -13,6 +13,8 @@ Let $G_n$ be the set of values of canonical birthday at most $n$. Antichains inc
 2. **Evidence.** The [data guide](evidence/README.md) describes the finite inputs, the raw leaf records and their relationship to the [exact integers and 1,474 pointwise entries](evidence/full-s818/exact-results.json).
 3. **Software.** The [program guide](programs/README.md) gives commands for arithmetic replay, fresh counts, independent tests, and parallel reruns.
 
+The [independent replication](evidence/independent/README.md) starts from the published 1,474 canonical forms and regenerates the equations and counts. Its records are kept separately from the first enumeration.
+
 To check the archived computation, run this from the repository root with Python 3.10 or later. It uses the standard library and reads the evidence in place.
 
 ```sh

@@ -27,6 +27,8 @@ def prepare(destination):
     shutil.copytree(PROGRAMS / "compute", destination / "compute", ignore=ignore)
     (destination / "evidence").mkdir()
     for item in (ROOT / "evidence").iterdir():
+        if item.name == "independent":
+            continue
         if item.name == "data":
             shutil.copytree(item, destination / "data")
         elif item.is_dir():
