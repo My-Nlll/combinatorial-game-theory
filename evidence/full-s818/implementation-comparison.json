@@ -1,0 +1,41 @@
+{
+  "input": "737-vertex partition block 1",
+  "compiler": "14.2.0",
+  "options": [
+    "-O3",
+    "-march=native",
+    "-std=c++17"
+  ],
+  "solver_flags": [
+    "100000",
+    "fill",
+    "hybrid",
+    "1400000",
+    "12",
+    "300"
+  ],
+  "answer": "87417755357126065909",
+  "work_each_run": {
+    "calls": 824,
+    "splits": 292,
+    "dp_leaves": 425,
+    "rows": 55483764,
+    "max_leaf_rows": 923087
+  },
+  "solver_seconds": {
+    "earlier": [
+      2.81282,
+      2.63028,
+      2.60018
+    ],
+    "release": [
+      3.06268,
+      2.62019,
+      2.6582
+    ]
+  },
+  "median_seconds": {
+    "earlier": 2.63028,
+    "release": 2.6582
+  }
+}

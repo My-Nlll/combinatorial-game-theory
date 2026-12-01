@@ -1,0 +1,850 @@
+{
+  "snapshot": 818,
+  "rows": [
+    {
+      "q": 111,
+      "a_trimmed": "8603083087612208294",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 113,
+      "a_trimmed": "322653730239542905",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 116,
+      "a_trimmed": "652453481477999414",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 125,
+      "a_trimmed": "898556869870474800",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 127,
+      "a_trimmed": "1773533672241517177",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 135,
+      "a_trimmed": "196137139778485515",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 175,
+      "a_trimmed": "407690433566822171708",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 176,
+      "a_trimmed": "2106923011010783456",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 177,
+      "a_trimmed": "4048868304804350973",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 179,
+      "a_trimmed": "3774246298307605477",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 180,
+      "a_trimmed": "13126616868334277092",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 189,
+      "a_trimmed": "11611525239891716279",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 191,
+      "a_trimmed": "40804395454467543721",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 196,
+      "a_trimmed": "38087884656693093773",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 199,
+      "a_trimmed": "18073788461677590345",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 248,
+      "a_trimmed": "2153304638582835091",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 251,
+      "a_trimmed": "1630963258486425",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 256,
+      "a_trimmed": "14338000478329262",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 257,
+      "a_trimmed": "240361862837908150",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 269,
+      "a_trimmed": "52996772422475048",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 386,
+      "a_trimmed": "272256079084537395165",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 387,
+      "a_trimmed": "1516864856223915138",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 388,
+      "a_trimmed": "2611379672764251849",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 391,
+      "a_trimmed": "8159172977449189330",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 400,
+      "a_trimmed": "9001156405218861798",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 402,
+      "a_trimmed": "28363474199663664955",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 410,
+      "a_trimmed": "11884746647900233944",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 450,
+      "a_trimmed": "8528224283618891501456",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 451,
+      "a_trimmed": "241555766749595408435",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 452,
+      "a_trimmed": "9554827485865442714",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 453,
+      "a_trimmed": "22535024687198584406",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 456,
+      "a_trimmed": "103572460542991831721",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 465,
+      "a_trimmed": "96119014563295517482",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 466,
+      "a_trimmed": "459522338336593984026",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 467,
+      "a_trimmed": "526805330889957376",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 469,
+      "a_trimmed": "4918669911789880777",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 470,
+      "a_trimmed": "31554436827761620143",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 473,
+      "a_trimmed": "623119595827893750989",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 502,
+      "a_trimmed": "5163017285226525018746",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 503,
+      "a_trimmed": "37269534135324846269504",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 504,
+      "a_trimmed": "962763009894796932",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 506,
+      "a_trimmed": "724092351558805097740488",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 515,
+      "a_trimmed": "206789412854119241503580",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 517,
+      "a_trimmed": "4592601572984274224577142",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 521,
+      "a_trimmed": "8401264518691473321",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 528,
+      "a_trimmed": "22562981016207174491862769125149",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 530,
+      "a_trimmed": "986439243401162063378576",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 531,
+      "a_trimmed": "16105447044527237397940554",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 532,
+      "a_trimmed": "35029465686018790975",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 545,
+      "a_trimmed": "15957588096049827758545280",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 549,
+      "a_trimmed": "814495028302389243961",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 556,
+      "a_trimmed": "21475984560499073045",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 560,
+      "a_trimmed": "2228259206206701652857044",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 563,
+      "a_trimmed": "108708145061874584895780",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 564,
+      "a_trimmed": "45037412833545979497",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 565,
+      "a_trimmed": "147358455938729824912",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 568,
+      "a_trimmed": "982165934798552786238",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 577,
+      "a_trimmed": "503422261485436880875",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 579,
+      "a_trimmed": "3519651226527443018373",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 587,
+      "a_trimmed": "10208934455599865149464",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 590,
+      "a_trimmed": "71203868500322718895229",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 592,
+      "a_trimmed": "31123010669591163120",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 593,
+      "a_trimmed": "97736245090209348940",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 595,
+      "a_trimmed": "91056498171839902285",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 596,
+      "a_trimmed": "305146437514048695046",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 597,
+      "a_trimmed": "582238788662200166145",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 598,
+      "a_trimmed": "17677252232653495386484",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 607,
+      "a_trimmed": "375953147192617535161",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 609,
+      "a_trimmed": "2539442337457161935233",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 614,
+      "a_trimmed": "2358058544980862067068",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 615,
+      "a_trimmed": "140229109325475301114585",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 620,
+      "a_trimmed": "6708312206423279437876",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 621,
+      "a_trimmed": "64682846682494130690",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 651,
+      "a_trimmed": "14711790522555022024448352",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 653,
+      "a_trimmed": "1465714083968974150761372",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 655,
+      "a_trimmed": "527551684174863432168",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 656,
+      "a_trimmed": "2597856024858427331969",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 658,
+      "a_trimmed": "2407987821960522304436",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 659,
+      "a_trimmed": "498202142460452324956564",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 660,
+      "a_trimmed": "27980186704837980624780",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 670,
+      "a_trimmed": "13588268808589885036423",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 671,
+      "a_trimmed": "176262101682005048928506",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 672,
+      "a_trimmed": "244878337154184072736",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 674,
+      "a_trimmed": "6447073613711713977761",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 676,
+      "a_trimmed": "387569166439582720227049",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 678,
+      "a_trimmed": "8356025832338771999203",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 679,
+      "a_trimmed": "1629712957839210704",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 680,
+      "a_trimmed": "161909398897903668055693",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 683,
+      "a_trimmed": "2559305152353471412612282",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 689,
+      "a_trimmed": "7499537575489536",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 690,
+      "a_trimmed": "5855801343072313964193",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 692,
+      "a_trimmed": "5253613999561850122144767",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 695,
+      "a_trimmed": "652447479246093",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 696,
+      "a_trimmed": "2930011289157493",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 700,
+      "a_trimmed": "2352576390639870597455",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 701,
+      "a_trimmed": "212796892251342682",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 702,
+      "a_trimmed": "4035080980432722082",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 708,
+      "a_trimmed": "17542405717761527147",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 709,
+      "a_trimmed": "457453699143216583739",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 714,
+      "a_trimmed": "23424344688119",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 717,
+      "a_trimmed": "130871015900601149175607593391269",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 725,
+      "a_trimmed": "1040507733229774632689143",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 726,
+      "a_trimmed": "23772916719921706597324594",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 727,
+      "a_trimmed": "1169589449573377313677783",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 728,
+      "a_trimmed": "16373926600005262173",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 739,
+      "a_trimmed": "9247565066534276090042441",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 745,
+      "a_trimmed": "36205644546055397",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 766,
+      "a_trimmed": "171866660057514119512",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 768,
+      "a_trimmed": "342723369767668968068776",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 769,
+      "a_trimmed": "3781278496509805019",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 771,
+      "a_trimmed": "565298921126000059408618",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 774,
+      "a_trimmed": "608185981352253435413",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 779,
+      "a_trimmed": "21814113125793218481030161",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 782,
+      "a_trimmed": "9815375248411454507",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 792,
+      "a_trimmed": "27031300070042623268",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 802,
+      "a_trimmed": "149144175657044",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 811,
+      "a_trimmed": "1017686228289352903021",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 812,
+      "a_trimmed": "10173064255061674439015",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 813,
+      "a_trimmed": "145791280242990710534",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 814,
+      "a_trimmed": "82913460770543586",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 817,
+      "a_trimmed": "293023977146045184383034",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 818,
+      "a_trimmed": "11751734314572158387041",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 821,
+      "a_trimmed": "1062974331889253356309",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 824,
+      "a_trimmed": "254936781896338058187",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 833,
+      "a_trimmed": "65751521005332973451716",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 835,
+      "a_trimmed": "2168284259056410705862576",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 836,
+      "a_trimmed": "105188882064465808223916",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 840,
+      "a_trimmed": "1133244029750993438",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 845,
+      "a_trimmed": "204801648191928321",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 850,
+      "a_trimmed": "171273801977752196224",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1238,
+      "a_trimmed": "1544595709155704075974",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1243,
+      "a_trimmed": "132872662342524272",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 1248,
+      "a_trimmed": "2278784995380519751",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 1251,
+      "a_trimmed": "1120027249877043382156",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1253,
+      "a_trimmed": "304147322643820624931",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1254,
+      "a_trimmed": "74057297529723057274",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1266,
+      "a_trimmed": "12400128675746345088",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1275,
+      "a_trimmed": "36125680168325666",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1280,
+      "a_trimmed": "16684110230501",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1339,
+      "a_trimmed": "951067528047301893794974",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1343,
+      "a_trimmed": "168484846664300482747390",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1348,
+      "a_trimmed": "9747761234654154425",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1353,
+      "a_trimmed": "312046370783690820437",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1356,
+      "a_trimmed": "15162947502422854140719581",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1358,
+      "a_trimmed": "70029877792848321168152",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1360,
+      "a_trimmed": "68298899931420403452392",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1362,
+      "a_trimmed": "295875038544452236281315",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1364,
+      "a_trimmed": "18326076905457105576513209",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1365,
+      "a_trimmed": "1982099664021576",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1366,
+      "a_trimmed": "20895913994672",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1377,
+      "a_trimmed": "2530875760753945710187",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1381,
+      "a_trimmed": "193381698606905174010",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 1384,
+      "a_trimmed": "1173370340209035224160897",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1386,
+      "a_trimmed": "58501327816057367",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1387,
+      "a_trimmed": "287178489510355425",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 1390,
+      "a_trimmed": "1323968723469963538513",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1391,
+      "a_trimmed": "2462161214386951",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1393,
+      "a_trimmed": "3016202135337",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1394,
+      "a_trimmed": "394261429206",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1395,
+      "a_trimmed": "1573571724",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1404,
+      "a_trimmed": "339599265870988571638568",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1406,
+      "a_trimmed": "95649092580217307",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1407,
+      "a_trimmed": "36125680794479761",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1425,
+      "a_trimmed": "46859412",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1445,
+      "a_trimmed": "140666126433249177193",
+      "provenance": "complete_chain_prefix_leaf_partition"
+    },
+    {
+      "q": 1448,
+      "a_trimmed": "58468610985667619",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1449,
+      "a_trimmed": "44416128346357856114",
+      "provenance": "two_complete_counters_this_round"
+    },
+    {
+      "q": 1450,
+      "a_trimmed": "9012558366642",
+      "provenance": "crosschecked_before_this_round"
+    },
+    {
+      "q": 1459,
+      "a_trimmed": "626154093",
+      "provenance": "crosschecked_before_this_round"
+    }
+  ]
+}

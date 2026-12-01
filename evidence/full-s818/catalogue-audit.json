@@ -1,0 +1,2308 @@
+{
+  "selection": "nonempty leaves nearest 96 vertices, increasing ID on ties, first three candidates",
+  "states": 120000,
+  "seconds_per_candidate": 2.5,
+  "rows": [
+    {
+      "q": 111,
+      "leaves": 13,
+      "occurrences": 13,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          12,
+          113,
+          "8838239640"
+        ]
+      ]
+    },
+    {
+      "q": 175,
+      "leaves": 38,
+      "occurrences": 38,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          37,
+          98,
+          "196969157"
+        ]
+      ]
+    },
+    {
+      "q": 176,
+      "leaves": 12,
+      "occurrences": 12,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          91,
+          "584469574"
+        ]
+      ]
+    },
+    {
+      "q": 189,
+      "leaves": 14,
+      "occurrences": 14,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          2,
+          113,
+          "6738349704"
+        ]
+      ]
+    },
+    {
+      "q": 191,
+      "leaves": 27,
+      "occurrences": 27,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          25,
+          113,
+          "8364020366"
+        ]
+      ]
+    },
+    {
+      "q": 196,
+      "leaves": 23,
+      "occurrences": 23,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          21,
+          112,
+          "7235969761"
+        ]
+      ]
+    },
+    {
+      "q": 386,
+      "leaves": 39,
+      "occurrences": 39,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          38,
+          97,
+          "162296200"
+        ]
+      ]
+    },
+    {
+      "q": 387,
+      "leaves": 12,
+      "occurrences": 12,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          11,
+          100,
+          "147586289"
+        ]
+      ]
+    },
+    {
+      "q": 388,
+      "leaves": 12,
+      "occurrences": 12,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          116,
+          "8204503553"
+        ]
+      ]
+    },
+    {
+      "q": 391,
+      "leaves": 16,
+      "occurrences": 16,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          15,
+          99,
+          "896183279"
+        ]
+      ]
+    },
+    {
+      "q": 400,
+      "leaves": 13,
+      "occurrences": 13,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          12,
+          73,
+          "5395397"
+        ]
+      ]
+    },
+    {
+      "q": 402,
+      "leaves": 23,
+      "occurrences": 23,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          21,
+          110,
+          "5533523559"
+        ]
+      ]
+    },
+    {
+      "q": 410,
+      "leaves": 20,
+      "occurrences": 20,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          18,
+          96,
+          "190471295"
+        ]
+      ]
+    },
+    {
+      "q": 450,
+      "leaves": 49,
+      "occurrences": 49,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          85,
+          "4305444"
+        ]
+      ]
+    },
+    {
+      "q": 451,
+      "leaves": 41,
+      "occurrences": 41,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          29,
+          110,
+          "4263641166"
+        ]
+      ]
+    },
+    {
+      "q": 452,
+      "leaves": 16,
+      "occurrences": 16,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          0,
+          93,
+          "634389433"
+        ]
+      ]
+    },
+    {
+      "q": 453,
+      "leaves": 21,
+      "occurrences": 21,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          19,
+          99,
+          "407193715"
+        ]
+      ]
+    },
+    {
+      "q": 456,
+      "leaves": 33,
+      "occurrences": 33,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          2,
+          107,
+          "502349531"
+        ]
+      ]
+    },
+    {
+      "q": 465,
+      "leaves": 30,
+      "occurrences": 30,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          28,
+          114,
+          "3684490207"
+        ]
+      ]
+    },
+    {
+      "q": 466,
+      "leaves": 37,
+      "occurrences": 37,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          2,
+          104,
+          "223024508"
+        ]
+      ]
+    },
+    {
+      "q": 469,
+      "leaves": 20,
+      "occurrences": 20,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          18,
+          86,
+          "21488487"
+        ]
+      ]
+    },
+    {
+      "q": 470,
+      "leaves": 28,
+      "occurrences": 28,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          123,
+          "69627213471"
+        ]
+      ]
+    },
+    {
+      "q": 473,
+      "leaves": 38,
+      "occurrences": 38,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          115,
+          "5413108084"
+        ]
+      ]
+    },
+    {
+      "q": 501,
+      "leaves": 881,
+      "occurrences": 881,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          843,
+          107,
+          "183677904"
+        ]
+      ]
+    },
+    {
+      "q": 502,
+      "leaves": 42,
+      "occurrences": 42,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          23,
+          95,
+          "404410985"
+        ]
+      ]
+    },
+    {
+      "q": 503,
+      "leaves": 68,
+      "occurrences": 68,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          19,
+          98,
+          "181485625"
+        ]
+      ]
+    },
+    {
+      "q": 506,
+      "leaves": 113,
+      "occurrences": 113,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          112,
+          106,
+          "102052843"
+        ]
+      ]
+    },
+    {
+      "q": 515,
+      "leaves": 81,
+      "occurrences": 81,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          116,
+          "4516646773"
+        ]
+      ]
+    },
+    {
+      "q": 517,
+      "leaves": 177,
+      "occurrences": 177,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          2,
+          94,
+          "58148887"
+        ]
+      ]
+    },
+    {
+      "q": 525,
+      "leaves": 598,
+      "occurrences": 598,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          592,
+          101,
+          "7426475082"
+        ]
+      ]
+    },
+    {
+      "q": 528,
+      "leaves": 17014,
+      "occurrences": 17014,
+      "digest_in_archive": true,
+      "checks": [
+        [
+          16743,
+          94,
+          "448933434"
+        ]
+      ]
+    },
+    {
+      "q": 529,
+      "leaves": 13127,
+      "occurrences": 13127,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          12831,
+          101,
+          "71558734680"
+        ]
+      ]
+    },
+    {
+      "q": 530,
+      "leaves": 143,
+      "occurrences": 143,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          92,
+          "410196346"
+        ]
+      ]
+    },
+    {
+      "q": 531,
+      "leaves": 248,
+      "occurrences": 248,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          101,
+          108,
+          "721108467"
+        ]
+      ]
+    },
+    {
+      "q": 534,
+      "leaves": 812,
+      "occurrences": 812,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          662,
+          102,
+          "212234275"
+        ]
+      ]
+    },
+    {
+      "q": 543,
+      "leaves": 511,
+      "occurrences": 511,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          328,
+          95,
+          "240639012"
+        ]
+      ]
+    },
+    {
+      "q": 544,
+      "leaves": 1725,
+      "occurrences": 1725,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1719,
+          95,
+          "794859403"
+        ]
+      ]
+    },
+    {
+      "q": 545,
+      "leaves": 240,
+      "occurrences": 240,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          237,
+          85,
+          "1573892"
+        ]
+      ]
+    },
+    {
+      "q": 547,
+      "leaves": 1064,
+      "occurrences": 1064,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1062,
+          96,
+          "26135217"
+        ]
+      ]
+    },
+    {
+      "q": 548,
+      "leaves": 11173,
+      "occurrences": 11173,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          11141,
+          99,
+          "59118124890"
+        ]
+      ]
+    },
+    {
+      "q": 549,
+      "leaves": 43,
+      "occurrences": 43,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          42,
+          114,
+          "1105636257"
+        ]
+      ]
+    },
+    {
+      "q": 551,
+      "leaves": 12788,
+      "occurrences": 12788,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          5551,
+          88,
+          "527830101"
+        ]
+      ]
+    },
+    {
+      "q": 556,
+      "leaves": 20,
+      "occurrences": 20,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          18,
+          111,
+          "972230652"
+        ]
+      ]
+    },
+    {
+      "q": 560,
+      "leaves": 185,
+      "occurrences": 185,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          109,
+          "4719320854"
+        ]
+      ]
+    },
+    {
+      "q": 563,
+      "leaves": 88,
+      "occurrences": 88,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          34,
+          97,
+          "206091385"
+        ]
+      ]
+    },
+    {
+      "q": 564,
+      "leaves": 18,
+      "occurrences": 18,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          17,
+          90,
+          "56963267"
+        ]
+      ]
+    },
+    {
+      "q": 565,
+      "leaves": 26,
+      "occurrences": 26,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          123,
+          "8464907776"
+        ]
+      ]
+    },
+    {
+      "q": 568,
+      "leaves": 37,
+      "occurrences": 37,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          36,
+          81,
+          "6948704"
+        ]
+      ]
+    },
+    {
+      "q": 577,
+      "leaves": 35,
+      "occurrences": 35,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          110,
+          "3040239625"
+        ]
+      ]
+    },
+    {
+      "q": 579,
+      "leaves": 45,
+      "occurrences": 45,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          44,
+          94,
+          "42490473"
+        ]
+      ]
+    },
+    {
+      "q": 587,
+      "leaves": 58,
+      "occurrences": 58,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          104,
+          "1198188968"
+        ]
+      ]
+    },
+    {
+      "q": 590,
+      "leaves": 84,
+      "occurrences": 84,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          58,
+          114,
+          "1975406795"
+        ]
+      ]
+    },
+    {
+      "q": 591,
+      "leaves": 529,
+      "occurrences": 529,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          522,
+          101,
+          "1738312625"
+        ]
+      ]
+    },
+    {
+      "q": 592,
+      "leaves": 18,
+      "occurrences": 18,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          88,
+          "220168367"
+        ]
+      ]
+    },
+    {
+      "q": 593,
+      "leaves": 25,
+      "occurrences": 25,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          23,
+          120,
+          "18339187480"
+        ]
+      ]
+    },
+    {
+      "q": 595,
+      "leaves": 27,
+      "occurrences": 27,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          25,
+          119,
+          "15848089712"
+        ]
+      ]
+    },
+    {
+      "q": 596,
+      "leaves": 31,
+      "occurrences": 31,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          114,
+          "73760166431"
+        ]
+      ]
+    },
+    {
+      "q": 597,
+      "leaves": 32,
+      "occurrences": 32,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          31,
+          80,
+          "5597910"
+        ]
+      ]
+    },
+    {
+      "q": 598,
+      "leaves": 54,
+      "occurrences": 54,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          52,
+          114,
+          "364492143"
+        ]
+      ]
+    },
+    {
+      "q": 607,
+      "leaves": 33,
+      "occurrences": 33,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          117,
+          "4746367081"
+        ]
+      ]
+    },
+    {
+      "q": 609,
+      "leaves": 41,
+      "occurrences": 41,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          40,
+          95,
+          "50700821"
+        ]
+      ]
+    },
+    {
+      "q": 614,
+      "leaves": 38,
+      "occurrences": 38,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          37,
+          94,
+          "40723603"
+        ]
+      ]
+    },
+    {
+      "q": 615,
+      "leaves": 83,
+      "occurrences": 83,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          77,
+          96,
+          "79210629"
+        ]
+      ]
+    },
+    {
+      "q": 616,
+      "leaves": 420,
+      "occurrences": 420,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          413,
+          120,
+          "80312521203"
+        ]
+      ]
+    },
+    {
+      "q": 620,
+      "leaves": 55,
+      "occurrences": 55,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          52,
+          80,
+          "2434023"
+        ]
+      ]
+    },
+    {
+      "q": 621,
+      "leaves": 24,
+      "occurrences": 24,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          22,
+          104,
+          "199125506"
+        ]
+      ]
+    },
+    {
+      "q": 651,
+      "leaves": 296,
+      "occurrences": 296,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          278,
+          97,
+          "8566984"
+        ]
+      ]
+    },
+    {
+      "q": 652,
+      "leaves": 11451,
+      "occurrences": 11451,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          7717,
+          96,
+          "1338370260"
+        ]
+      ]
+    },
+    {
+      "q": 653,
+      "leaves": 171,
+      "occurrences": 171,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          157,
+          108,
+          "2180723247"
+        ]
+      ]
+    },
+    {
+      "q": 654,
+      "leaves": 9747,
+      "occurrences": 9747,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          102,
+          "601522011"
+        ]
+      ]
+    },
+    {
+      "q": 655,
+      "leaves": 31,
+      "occurrences": 31,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          0,
+          91,
+          "280565375"
+        ]
+      ]
+    },
+    {
+      "q": 656,
+      "leaves": 44,
+      "occurrences": 44,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          43,
+          89,
+          "31736955"
+        ]
+      ]
+    },
+    {
+      "q": 658,
+      "leaves": 44,
+      "occurrences": 44,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          43,
+          88,
+          "25276584"
+        ]
+      ]
+    },
+    {
+      "q": 659,
+      "leaves": 113,
+      "occurrences": 113,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          86,
+          "23615440"
+        ]
+      ]
+    },
+    {
+      "q": 660,
+      "leaves": 69,
+      "occurrences": 69,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          106,
+          "297964368"
+        ]
+      ]
+    },
+    {
+      "q": 661,
+      "leaves": 402,
+      "occurrences": 402,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          343,
+          101,
+          "397342554"
+        ]
+      ]
+    },
+    {
+      "q": 670,
+      "leaves": 61,
+      "occurrences": 61,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          60,
+          107,
+          "412807167"
+        ]
+      ]
+    },
+    {
+      "q": 671,
+      "leaves": 106,
+      "occurrences": 106,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          2,
+          103,
+          "100691716"
+        ]
+      ]
+    },
+    {
+      "q": 672,
+      "leaves": 35,
+      "occurrences": 35,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          33,
+          103,
+          "309252238"
+        ]
+      ]
+    },
+    {
+      "q": 674,
+      "leaves": 58,
+      "occurrences": 58,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          103,
+          "241917483"
+        ]
+      ]
+    },
+    {
+      "q": 675,
+      "leaves": 9995,
+      "occurrences": 9995,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          8620,
+          95,
+          "278921104"
+        ]
+      ]
+    },
+    {
+      "q": 676,
+      "leaves": 128,
+      "occurrences": 128,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          122,
+          103,
+          "258940395"
+        ]
+      ]
+    },
+    {
+      "q": 677,
+      "leaves": 489,
+      "occurrences": 489,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          487,
+          101,
+          "737761235"
+        ]
+      ]
+    },
+    {
+      "q": 678,
+      "leaves": 57,
+      "occurrences": 57,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          55,
+          96,
+          "278631239"
+        ]
+      ]
+    },
+    {
+      "q": 680,
+      "leaves": 104,
+      "occurrences": 104,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          102,
+          "100529592"
+        ]
+      ]
+    },
+    {
+      "q": 681,
+      "leaves": 777,
+      "occurrences": 777,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          774,
+          91,
+          "3886549"
+        ]
+      ]
+    },
+    {
+      "q": 682,
+      "leaves": 10808,
+      "occurrences": 10808,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          10671,
+          97,
+          "19050097105"
+        ]
+      ]
+    },
+    {
+      "q": 683,
+      "leaves": 209,
+      "occurrences": 209,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          207,
+          98,
+          "17311119"
+        ]
+      ]
+    },
+    {
+      "q": 684,
+      "leaves": 395,
+      "occurrences": 395,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          107,
+          "5022914958"
+        ]
+      ]
+    },
+    {
+      "q": 690,
+      "leaves": 60,
+      "occurrences": 60,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          93,
+          "85744457"
+        ]
+      ]
+    },
+    {
+      "q": 691,
+      "leaves": 579,
+      "occurrences": 579,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          98,
+          "418596534"
+        ]
+      ]
+    },
+    {
+      "q": 692,
+      "leaves": 206,
+      "occurrences": 206,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          204,
+          97,
+          "381622203"
+        ]
+      ]
+    },
+    {
+      "q": 700,
+      "leaves": 43,
+      "occurrences": 43,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          41,
+          89,
+          "18663808"
+        ]
+      ]
+    },
+    {
+      "q": 709,
+      "leaves": 36,
+      "occurrences": 36,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          34,
+          97,
+          "67790316"
+        ]
+      ]
+    },
+    {
+      "q": 717,
+      "leaves": 27454,
+      "occurrences": 27454,
+      "digest_in_archive": true,
+      "checks": [
+        [
+          27391,
+          90,
+          "2549251700"
+        ]
+      ]
+    },
+    {
+      "q": 718,
+      "leaves": 22016,
+      "occurrences": 22016,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          22015,
+          95,
+          "60014225"
+        ]
+      ]
+    },
+    {
+      "q": 720,
+      "leaves": 20412,
+      "occurrences": 20412,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          15354,
+          98,
+          "5270406517"
+        ]
+      ]
+    },
+    {
+      "q": 721,
+      "leaves": 24027,
+      "occurrences": 24027,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          24002,
+          96,
+          "8429316750"
+        ]
+      ]
+    },
+    {
+      "q": 722,
+      "leaves": 21237,
+      "occurrences": 21237,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          20406,
+          102,
+          "34141926063"
+        ]
+      ]
+    },
+    {
+      "q": 724,
+      "leaves": 21771,
+      "occurrences": 21771,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          18703,
+          96,
+          "453743712"
+        ]
+      ]
+    },
+    {
+      "q": 725,
+      "leaves": 159,
+      "occurrences": 159,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          145,
+          101,
+          "4458301105"
+        ]
+      ]
+    },
+    {
+      "q": 726,
+      "leaves": 295,
+      "occurrences": 295,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          294,
+          86,
+          "14561262"
+        ]
+      ]
+    },
+    {
+      "q": 727,
+      "leaves": 138,
+      "occurrences": 138,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          136,
+          97,
+          "83803544"
+        ]
+      ]
+    },
+    {
+      "q": 731,
+      "leaves": 1007,
+      "occurrences": 1007,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          719,
+          95,
+          "254586834"
+        ]
+      ]
+    },
+    {
+      "q": 732,
+      "leaves": 517,
+      "occurrences": 517,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          2,
+          110,
+          "18001214772"
+        ]
+      ]
+    },
+    {
+      "q": 735,
+      "leaves": 343,
+      "occurrences": 343,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          342,
+          97,
+          "286520696"
+        ]
+      ]
+    },
+    {
+      "q": 736,
+      "leaves": 26900,
+      "occurrences": 26900,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          20908,
+          91,
+          "1879625040"
+        ]
+      ]
+    },
+    {
+      "q": 737,
+      "leaves": 21540,
+      "occurrences": 21540,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          18100,
+          96,
+          "848219064"
+        ]
+      ]
+    },
+    {
+      "q": 738,
+      "leaves": 2198,
+      "occurrences": 2198,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1381,
+          92,
+          "54108396"
+        ]
+      ]
+    },
+    {
+      "q": 739,
+      "leaves": 285,
+      "occurrences": 285,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          2,
+          90,
+          "62152882"
+        ]
+      ]
+    },
+    {
+      "q": 740,
+      "leaves": 22973,
+      "occurrences": 22973,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          17997,
+          95,
+          "96007667"
+        ]
+      ]
+    },
+    {
+      "q": 741,
+      "leaves": 21018,
+      "occurrences": 21018,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          19940,
+          99,
+          "12964281355"
+        ]
+      ]
+    },
+    {
+      "q": 742,
+      "leaves": 1419,
+      "occurrences": 1419,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1417,
+          80,
+          "2177974"
+        ]
+      ]
+    },
+    {
+      "q": 743,
+      "leaves": 891,
+      "occurrences": 891,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          889,
+          93,
+          "5610486"
+        ]
+      ]
+    },
+    {
+      "q": 744,
+      "leaves": 484,
+      "occurrences": 484,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          476,
+          105,
+          "2596479200"
+        ]
+      ]
+    },
+    {
+      "q": 754,
+      "leaves": 602,
+      "occurrences": 602,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          202,
+          100,
+          "181895951"
+        ]
+      ]
+    },
+    {
+      "q": 755,
+      "leaves": 2401,
+      "occurrences": 2401,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          2,
+          86,
+          "7245376"
+        ]
+      ]
+    },
+    {
+      "q": 756,
+      "leaves": 1197,
+      "occurrences": 1197,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1028,
+          87,
+          "176120836"
+        ]
+      ]
+    },
+    {
+      "q": 757,
+      "leaves": 332,
+      "occurrences": 332,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          96,
+          "68323280"
+        ]
+      ]
+    },
+    {
+      "q": 759,
+      "leaves": 1531,
+      "occurrences": 1531,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          86,
+          "17423792"
+        ]
+      ]
+    },
+    {
+      "q": 760,
+      "leaves": 902,
+      "occurrences": 902,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          900,
+          93,
+          "264366630"
+        ]
+      ]
+    },
+    {
+      "q": 763,
+      "leaves": 516,
+      "occurrences": 516,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          514,
+          103,
+          "68965330"
+        ]
+      ]
+    },
+    {
+      "q": 764,
+      "leaves": 21338,
+      "occurrences": 21338,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          17874,
+          89,
+          "760808116"
+        ]
+      ]
+    },
+    {
+      "q": 765,
+      "leaves": 1103,
+      "occurrences": 1103,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1080,
+          87,
+          "1208564229"
+        ]
+      ]
+    },
+    {
+      "q": 766,
+      "leaves": 41,
+      "occurrences": 41,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          39,
+          129,
+          "828095368"
+        ]
+      ]
+    },
+    {
+      "q": 768,
+      "leaves": 138,
+      "occurrences": 138,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          47,
+          103,
+          "10675381545"
+        ]
+      ]
+    },
+    {
+      "q": 771,
+      "leaves": 132,
+      "occurrences": 132,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          101,
+          "361932324"
+        ]
+      ]
+    },
+    {
+      "q": 774,
+      "leaves": 46,
+      "occurrences": 46,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          45,
+          79,
+          "4427402"
+        ]
+      ]
+    },
+    {
+      "q": 779,
+      "leaves": 300,
+      "occurrences": 300,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          298,
+          90,
+          "8540410"
+        ]
+      ]
+    },
+    {
+      "q": 780,
+      "leaves": 22676,
+      "occurrences": 22676,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          11698,
+          91,
+          "31775809"
+        ]
+      ]
+    },
+    {
+      "q": 781,
+      "leaves": 885,
+      "occurrences": 885,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          98,
+          "1497534593"
+        ]
+      ]
+    },
+    {
+      "q": 782,
+      "leaves": 21,
+      "occurrences": 21,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          19,
+          119,
+          "2146446489"
+        ]
+      ]
+    },
+    {
+      "q": 801,
+      "leaves": 338,
+      "occurrences": 338,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          101,
+          "1460358187"
+        ]
+      ]
+    },
+    {
+      "q": 807,
+      "leaves": 865,
+      "occurrences": 865,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          752,
+          97,
+          "93829497"
+        ]
+      ]
+    },
+    {
+      "q": 808,
+      "leaves": 539,
+      "occurrences": 539,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          78,
+          "1606226"
+        ]
+      ]
+    },
+    {
+      "q": 810,
+      "leaves": 379,
+      "occurrences": 379,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          2,
+          97,
+          "383357802"
+        ]
+      ]
+    },
+    {
+      "q": 811,
+      "leaves": 47,
+      "occurrences": 47,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          39,
+          105,
+          "5810859787"
+        ]
+      ]
+    },
+    {
+      "q": 812,
+      "leaves": 64,
+      "occurrences": 64,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          49,
+          107,
+          "2574711387"
+        ]
+      ]
+    },
+    {
+      "q": 813,
+      "leaves": 35,
+      "occurrences": 35,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          109,
+          "311380897"
+        ]
+      ]
+    },
+    {
+      "q": 817,
+      "leaves": 117,
+      "occurrences": 117,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          105,
+          "48232626"
+        ]
+      ]
+    },
+    {
+      "q": 818,
+      "leaves": 52,
+      "occurrences": 52,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          117,
+          "2941979106"
+        ]
+      ]
+    },
+    {
+      "q": 821,
+      "leaves": 32,
+      "occurrences": 32,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          90,
+          "112991211"
+        ]
+      ]
+    },
+    {
+      "q": 822,
+      "leaves": 359,
+      "occurrences": 359,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          6,
+          108,
+          "215330373148"
+        ]
+      ]
+    },
+    {
+      "q": 823,
+      "leaves": 429,
+      "occurrences": 429,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          7,
+          111,
+          "3241925858"
+        ]
+      ]
+    },
+    {
+      "q": 824,
+      "leaves": 31,
+      "occurrences": 31,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          29,
+          118,
+          "5763098886"
+        ]
+      ]
+    },
+    {
+      "q": 833,
+      "leaves": 79,
+      "occurrences": 79,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          97,
+          "54417431"
+        ]
+      ]
+    },
+    {
+      "q": 835,
+      "leaves": 166,
+      "occurrences": 166,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          164,
+          81,
+          "4829078"
+        ]
+      ]
+    },
+    {
+      "q": 836,
+      "leaves": 84,
+      "occurrences": 84,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          82,
+          91,
+          "25888248"
+        ]
+      ]
+    },
+    {
+      "q": 849,
+      "leaves": 601,
+      "occurrences": 601,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          98,
+          "72791612"
+        ]
+      ]
+    },
+    {
+      "q": 850,
+      "leaves": 31,
+      "occurrences": 31,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          75,
+          "19544175"
+        ]
+      ]
+    },
+    {
+      "q": 1238,
+      "leaves": 43,
+      "occurrences": 43,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          97,
+          "128909470"
+        ]
+      ]
+    },
+    {
+      "q": 1240,
+      "leaves": 339,
+      "occurrences": 339,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          113,
+          "7433586329"
+        ]
+      ]
+    },
+    {
+      "q": 1251,
+      "leaves": 29,
+      "occurrences": 29,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          105,
+          "2236123772"
+        ]
+      ]
+    },
+    {
+      "q": 1252,
+      "leaves": 324,
+      "occurrences": 324,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          84,
+          "34562920"
+        ]
+      ]
+    },
+    {
+      "q": 1253,
+      "leaves": 36,
+      "occurrences": 36,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          34,
+          96,
+          "62300529"
+        ]
+      ]
+    },
+    {
+      "q": 1254,
+      "leaves": 29,
+      "occurrences": 29,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          27,
+          77,
+          "20244462"
+        ]
+      ]
+    },
+    {
+      "q": 1266,
+      "leaves": 25,
+      "occurrences": 25,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          23,
+          97,
+          "71032733"
+        ]
+      ]
+    },
+    {
+      "q": 1339,
+      "leaves": 162,
+      "occurrences": 162,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          154,
+          100,
+          "33826135"
+        ]
+      ]
+    },
+    {
+      "q": 1341,
+      "leaves": 9456,
+      "occurrences": 9456,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          7213,
+          93,
+          "1588238909"
+        ]
+      ]
+    },
+    {
+      "q": 1343,
+      "leaves": 106,
+      "occurrences": 106,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          100,
+          114,
+          "1261466103"
+        ]
+      ]
+    },
+    {
+      "q": 1345,
+      "leaves": 8789,
+      "occurrences": 8789,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          93,
+          "45593566"
+        ]
+      ]
+    },
+    {
+      "q": 1348,
+      "leaves": 18,
+      "occurrences": 18,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          16,
+          90,
+          "39887649"
+        ]
+      ]
+    },
+    {
+      "q": 1353,
+      "leaves": 32,
+      "occurrences": 32,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          0,
+          74,
+          "1022421"
+        ]
+      ]
+    },
+    {
+      "q": 1356,
+      "leaves": 242,
+      "occurrences": 242,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          0,
+          83,
+          "24452996"
+        ]
+      ]
+    },
+    {
+      "q": 1357,
+      "leaves": 9998,
+      "occurrences": 9998,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          8513,
+          96,
+          "6716241230"
+        ]
+      ]
+    },
+    {
+      "q": 1358,
+      "leaves": 84,
+      "occurrences": 84,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          86,
+          "48966241"
+        ]
+      ]
+    },
+    {
+      "q": 1359,
+      "leaves": 654,
+      "occurrences": 654,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          639,
+          94,
+          "1558824344"
+        ]
+      ]
+    },
+    {
+      "q": 1360,
+      "leaves": 91,
+      "occurrences": 91,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          94,
+          "103801353"
+        ]
+      ]
+    },
+    {
+      "q": 1361,
+      "leaves": 9781,
+      "occurrences": 9781,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          2,
+          104,
+          "410020101"
+        ]
+      ]
+    },
+    {
+      "q": 1362,
+      "leaves": 117,
+      "occurrences": 117,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          105,
+          "8281966068"
+        ]
+      ]
+    },
+    {
+      "q": 1363,
+      "leaves": 520,
+      "occurrences": 520,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          518,
+          111,
+          "3936323229"
+        ]
+      ]
+    },
+    {
+      "q": 1364,
+      "leaves": 299,
+      "occurrences": 299,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          288,
+          96,
+          "296984740"
+        ]
+      ]
+    },
+    {
+      "q": 1377,
+      "leaves": 44,
+      "occurrences": 44,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          0,
+          85,
+          "11734192"
+        ]
+      ]
+    },
+    {
+      "q": 1384,
+      "leaves": 160,
+      "occurrences": 160,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          150,
+          93,
+          "763153160"
+        ]
+      ]
+    },
+    {
+      "q": 1390,
+      "leaves": 42,
+      "occurrences": 42,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          98,
+          "403724794"
+        ]
+      ]
+    },
+    {
+      "q": 1404,
+      "leaves": 110,
+      "occurrences": 110,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          108,
+          113,
+          "3330692952"
+        ]
+      ]
+    },
+    {
+      "q": 1445,
+      "leaves": 29,
+      "occurrences": 29,
+      "digest_in_archive": false,
+      "checks": [
+        [
+          1,
+          98,
+          "574280513"
+        ]
+      ]
+    }
+  ]
+}
