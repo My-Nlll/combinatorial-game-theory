@@ -28,7 +28,8 @@ def main():
         if route is None:
             sys.exit(subprocess.run([native,*sys.argv[1:]],input=raw).returncode)
         try:
-            req=Request(route["url"]+f"/b-{first}.json",headers={"Authorization":"Bearer "+route["token"]})
+            req=Request(route["url"]+f"/b-{first}.json",headers={"Authorization":"Bearer "+route["token"],
+                                                               "User-Agent":"day4-evidence/1"})
             with urlopen(req,timeout=12) as reply:
                 if reply.status==200:
                     rows=json.loads(reply.read())
