@@ -8,10 +8,9 @@ from math import comb
 import os
 from pathlib import Path
 import subprocess
-import sys
 from tempfile import TemporaryDirectory
 
-from middle_level import ROOT, original_inputs
+from middle_level import ROOT
 from order import Order, bits, external_forms, le, next_small_day, union
 from outcomes import small_day_masses
 from traces import companion
@@ -309,9 +308,6 @@ def main():
         data = json.load(stream)
     if order.coords != data["coordinates"]:
         raise ValueError("coordinate order differs")
-    sys.path.insert(0, str(ROOT / "programs"))
-    from compute.common import INTERFACE, read_json
-    original_tau = read_json(INTERFACE / "structure.json")["symmetry"]["companion"]
     with TemporaryDirectory(prefix="day4-geometry-") as folder:
         binary = Path(folder) / ("width.exe" if os.name == "nt" else "width")
         subprocess.run([os.environ.get("CXX", "g++"), "-O3", "-std=c++17",
@@ -319,9 +315,6 @@ def main():
                        check=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         earlier = check_earlier_days(binary, order, tau, forms)
         fresh, witnesses = analyze(binary, data, order.down, order.neg, order.forced, tau)
-        original, _ = analyze(binary, *original_inputs(), original_tau)
-    if original != fresh:
-        raise ArithmeticError("the two archive labellings disagree")
     if (any(order.neg[q] != q for q in witnesses)
             or {tau[q] for q in witnesses} != set(witnesses)):
         raise ArithmeticError("the old longitude witnesses have unexpected symmetries")

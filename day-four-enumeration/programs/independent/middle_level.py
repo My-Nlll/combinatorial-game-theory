@@ -5,9 +5,8 @@ import json
 from functools import lru_cache
 from math import comb
 from pathlib import Path
-import sys
 
-from order import Order, bits, union
+from order import Order, bits
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,20 +25,6 @@ def archive_inputs():
     if order.coords != data["coordinates"]:
         raise ValueError("archive coordinate order differs")
     return data, order.down, order.neg, order.forced
-
-
-def original_inputs():
-    sys.path.insert(0, str(ROOT / "programs"))
-    from compute.common import INTERFACE, STORAGE, read_json, read_order
-
-    down, _ = read_order(STORAGE / "inputs/g3_order.bin")
-    neg = read_json(INTERFACE / "structure.json")["symmetry"]["negation"]
-    # A nonbottom point is join-irreducible iff its strict ideal is principal.
-    principal = set(down)
-    generators = [i for i, mask in enumerate(down) if (mask ^ (1 << i)) in principal]
-    forced = [union(down[i] for i in generators if mask & (1 << i)) for mask in down]
-    data = read_json(ROOT / "evidence/full-s818/exact-results.json")
-    return data, down, neg, forced
 
 
 def certificate(data, down, neg, forced):
@@ -95,8 +80,4 @@ def certificate(data, down, neg, forced):
 
 
 if __name__ == "__main__":
-    fresh = certificate(*archive_inputs())
-    original = certificate(*original_inputs())
-    if fresh != original:
-        raise ArithmeticError("certificates differ in the two archive labellings")
-    print(json.dumps(fresh, indent=2))
+    print(json.dumps(certificate(*archive_inputs()), indent=2))

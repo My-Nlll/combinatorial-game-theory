@@ -41,7 +41,7 @@ def monitor_credit(scratch,log,stop):
             state=read(STATE)
             live=[n for n in state["pods"] if not n.get("mirrored")]
             if not live: return
-            size=read(DEST.parent/"trace-study.json")["targeted_workload"]["total_leaves"]/state["shards"]
+            size=read(DEST/"resources.json")["outer_leaves"]/state["shards"]
             if all(read(DEST/f"shard-{n['shard']}"/"progress.json")["received"]>0.9*size for n in live):
                 continue
             with Control() as c:

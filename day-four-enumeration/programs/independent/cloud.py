@@ -183,7 +183,7 @@ def watch():
         raise RuntimeError("a shard reported failure; see its error.json")
     from merge import merge
     from evaluate import write
-    from compare import compare
+    from compare import compare_table
     auxiliary=DEST/"auxiliary/deployment.json"
     write(DEST/"cloud-receipt.json",{"initial_instance_class":state["flavor"],"initial_datacenter":state["dc"],
           "image":state["image"],"shards":[{"shard":n["shard"],"placement":n.get("placement"),"release_confirmed_utc":n["release_confirmed_utc"],
@@ -193,8 +193,8 @@ def watch():
           "auxiliary":json.loads(auxiliary.read_bytes())["nodes"] if auxiliary.exists() else []})
     verification_start=time.perf_counter()
     table,report=merge([DEST/f"shard-{s}" for s in range(state["shards"])])
+    comparison=compare_table(table)
     write(DEST/"results.json.gz",table)
-    comparison=compare(DEST/"results.json.gz")
     report["local_verification"]={"elapsed_seconds":time.perf_counter()-verification_start,
                                   "system":platform.platform(),"processor":platform.processor()}
     write(DEST/"resources.json",report)

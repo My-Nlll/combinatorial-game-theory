@@ -1,7 +1,7 @@
-% Single-column preprint in the elsarticle class.
-\documentclass[preprint,12pt,a4paper,numbers,nopreprintline]{elsarticle}
+\documentclass[11pt,reqno,oneside,a4paper]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amssymb,booktabs,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -15,20 +15,18 @@
 \newcommand{\lon}{\operatorname{long}}
 \newcommand{\widthofposet}{\operatorname{width}}
 \hypersetup{pdftitle={Order dimension and companion longitude of the fourth-day game lattice},pdfauthor={Masiyuan Niu}}
-\begin{document}
-\pagestyle{plain}
-\begin{frontmatter}
 \title{Order dimension and companion longitude of the fourth-day game lattice}
 \author{Masiyuan Niu}
+\date{}
+\subjclass[2020]{91A46, 06D05, 06A07}
+\keywords{Short partizan games, distributive lattices, order dimension, antichains, companion involution}
+
+\begin{document}
+\pagestyle{plain}
 \begin{abstract}
 Let \(\G_n\) be the lattice of normal-play short partizan game values born by day \(n\). We determine two invariants of \(\G_4\) raised in connection with a question of Aaron Siegel. Its order dimension is 99, and it has exactly forty Boolean intervals of that dimension. Its maximum companion longitude is 210. Precisely two games attain this value. They are companions of one another, both have birthday three, and both lie on the middle rank of \(\G_4\). We express dimension as a maximum of sums of widths on the preceding day and bound longitude by widths of a poset of companion orbits. Chain partitions and a short exhaustive search certify the bounds and the equality cases from the 1,474 published third-day game forms.
 \end{abstract}
-\begin{keyword}
-Short partizan game \sep Distributive lattice \sep Order dimension \sep Antichain \sep Companion
-\MSC[2020] 91A46 \sep 06D05 \sep 06A07
-\end{keyword}
-\end{frontmatter}
-\thispagestyle{plain}
+\maketitle
 
 \section{Introduction}
 The short games of birthday at most \(n\) form a finite distributive lattice under the Conway order \cite{cpw}. Its size grows rapidly, but a description of its join-irreducibles in terms of the preceding day makes some questions about its order accessible \cite{fhw}. In problem E7 of Nowakowski's collection \cite[pp.~84--85]{now}, Aaron Siegel asks about the dimension of the fourth-day lattice and the greatest longitude of a game in it. We take dimension in the order-theoretic sense, the minimum number of chains in a product admitting an order embedding of the lattice. Longitude is defined using Siegel's companion involution \(X\mapsto X^\bullet\). It measures distance from the games fixed by that involution.
@@ -192,7 +190,8 @@ The electronic certificate contains two chain partitions per third-day point \(s
 
 A second calculation uses the full 2,948-point order \(Q(\G_3)\). A maximum flow yields a verified covering by 99 chains. Enumerating incomparable transversals gives forty antichains of size 99. For longitude, assign a bit \(b_u\) to every generator and impose \(b_v\le b_u\) whenever \(u<v\) is a cover. Maximize the sum of \(|b_u-b_{\tau u}|\) over unordered two-element orbits. These are exactly the ideal constraints and the objective of Lemma~\ref{lem:split}. The integer solver returns a feasible ideal and a matching objective bound of 210. A second solve excludes each old value \(p\in\{h,h^\bullet\}\) by imposing \(b_{U_p}\le b_{L_p}\). Indeed \(X=p\) is equivalent to \(p\in I_X\cap F_X\), which by \eqref{eq:ideal} is the single forbidden bit pattern \((b_{U_p},b_{L_p})=(1,0)\). The optimal value and bound then both equal 209. The two calculations share the third-day order and use different extremal searches.
 
-On an Intel Core i5-12600KF with Python 3.13, the certificate replay took 1.50 seconds of elapsed time. The full-order check, using OR-Tools 9.15 with four search workers for the integer models, took 24.02 seconds elapsed and 48.27 seconds of process CPU time. These measurements start with the local third-day data and exclude certificate generation.
+\subsection*{Computational resources}
+Both checks ran on one Intel Core i5-12600KF processor. Replaying the existing certificate took 1.50~s in a single Python process. The full-order check took 24.02~s of wall-clock time with four OR-Tools search workers for the integer models.
 
 \section*{Data and software}
 The \href{https://github.com/My-Nlll/combinatorial-game-theory/tree/main/day-four-geometry}{electronic supplement} contains the compressed chain partitions, the replay program, and instructions for regenerating the certificate and repeating the full-order check. The certificate replay uses the Python standard library and the shared reader for the published game forms.
@@ -201,7 +200,6 @@ The \href{https://github.com/My-Nlll/combinatorial-game-theory/tree/main/day-fou
 OpenAI's ChatGPT and Codex assisted with the proofs, verification software, numerical experiments and preparation of the manuscript.
 
 \begin{thebibliography}{9}
-\small
 \bibitem{cpw} D. Calistrate, M. Paulhus and D. Wolfe, \href{https://doi.org/10.1017/9781316135167.003}{On the lattice structure of finite games}, in \emph{More Games of No Chance}, MSRI Publ. 42, Cambridge University Press, 2002, 25--30.
 \bibitem{fhw} W. Fraser, S. Hirshberg and D. Wolfe, \href{https://doi.org/10.5281/zenodo.7948562}{The structure of the distributive lattice of games born by day \(n\)}, \emph{Integers} 5 (2005), no.~2, A06.
 \bibitem{now} R. J. Nowakowski, \href{https://doi.org/10.1017/9781009565486.005}{Unsolved problems in combinatorial games}, in \emph{Games of No Chance 6}, MSRI Publ. 71, Cambridge University Press, 2025, 55--98.

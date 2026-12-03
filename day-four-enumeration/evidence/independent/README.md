@@ -2,14 +2,6 @@
 
 The only numerical input is [games.txt](input/games.txt), the 1,474 canonical forms distributed by Alexander Clow, Alfie Davies and Neil Anderson McKay with [arXiv:2505.06206v1](https://arxiv.org/abs/2505.06206v1). The file is the unmodified member `anc/certificate/games.txt` of the [versioned source archive](https://arxiv.org/src/2505.06206v1). The authors placed the ancillary material under the [Unlicense](input/UNLICENSE). The software computes the order of these forms by Conway comparison and checks it against the ideal coordinates from Fraser, Hirshberg and Wolfe, Theorem 4. No earlier numerical tables enter this run.
 
-## Trace comparison
-
-The [paired study](trace-study.json) records the fixed and expanded interval families, the actual induced orders left after presolving, and a paired native-counter timing sample. Both families use the same orbit variables and the same geometry-based cost ordering. The enlarged family considers the second half of the irreducibles, fixed mixed selections and changes to individual generators. At the 96 highest-scoring kernel representatives it tries every lower endpoint and intervals extending up to two ranks on either side. After counting the 340 distinct direct kernels with at most 96 vertices, both families select the same 600 residual sets. The fixed family is used for the full replication. The eight-leaf timing sample compares word capacities on identical inputs and records all answers and DP row counts.
-
-The [rational rank audit](rational-rank.json) uses the integer coefficient rows before reduction modulo two. In both families the selected matrix has an integer inverse. Multiplication by that inverse expresses each candidate in selected-basis coordinates. Every proposed equality has support in the selected free rows, and every rejected measurement has support among rows already accepted at its position in the cost order. The same greedy choices therefore hold over the rationals.
-
-The [host timing trial](host-comparison.json) records a placement decision. The timing processes ran the production C++ counter on CPU cores. The commercial GPU instance supplied host CPUs and RAM. All three hosts produced the same eight reference counts and bag-row totals. The timing records do not supply any numerical input to the enumeration.
-
 ## Reading the evidence
 
 Each `run/shard-N` is a separate process archive from an initially empty directory. `start.json` and `complete.json` record the environment and timings. `easy.json.gz` contains newly counted small kernels, keyed by a vertex mask in the new labelling. `basis.json.gz` lists every selected equation. A trace entry is `[lower, upper, universal_vertices_removed]`. For an equality the image list follows increasing source vertex ID, and the final flag records order reversal. A null image denotes identical vertex sets. The peer independently constructs the same basis.

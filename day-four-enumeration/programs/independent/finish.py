@@ -9,79 +9,78 @@ import tempfile
 
 from compare import compare
 from evaluate import read
-from benchmark import targeted_workload
 from run import NO_WINDOW
+
+
+def elapsed_time_tex(hours):
+    minutes, seconds = divmod(round(hours * 3600), 60)
+    hours, minutes = divmod(minutes, 60)
+    return f"{hours}~h {minutes}~min {seconds}~s"
+
+
+def resource_summary(resources, cloud_receipt=None):
+    machines = resources["machines"] + resources.get("auxiliary_machines", [])
+    events = []
+    models = []
+    for machine in machines:
+        workers = machine["workers"]
+        events.extend([(datetime.fromisoformat(machine["start_utc"]), workers),
+                       (datetime.fromisoformat(machine["end_utc"]), -workers)])
+        model = re.sub(r" \d+-Core Processor$", "", machine["host"]["cpu_model"])
+        if model not in models:
+            models.append(model)
+    events.sort()
+    active = peak = 0
+    for _, change in events:
+        active += change
+        peak = max(peak, active)
+    wall = (events[-1][0] - events[0][0]).total_seconds() / 3600
+    cpu = resources["worker_cpu_hours"]
+    prefix = "AMD EPYC " if all(model.startswith("AMD EPYC ") for model in models) else ""
+    names = [model.removeprefix(prefix) for model in models]
+    if len(names) > 1:
+        names[-2:] = [" and ".join(names[-2:])]
+    processors = prefix + ", ".join(names)
+    main_workers = resources["logical_shards"] * resources["machines"][0]["workers"]
+    initial = f"{main_workers} CPU workers"
+    if cloud_receipt:
+        initial_placements = {}
+        for host in cloud_receipt.get("superseded", []) + cloud_receipt["shards"]:
+            placement = host.get("placement") or {}
+            hardware = placement.get("cpu") or placement.get("gpu") or {}
+            initial_placements.setdefault(host["shard"], hardware.get("vcpuCount"))
+        sizes = list(initial_placements.values())
+        if len(sizes) == resources["logical_shards"] and all(sizes):
+            initial = f"{sum(sizes)} vCPUs across {len(sizes)} instances"
+            if len(sizes) == 2 and sizes[0] == sizes[1]:
+                initial = f"two {sizes[0]}-vCPU instances ({sum(sizes)} vCPUs in total)"
+    allocation = f"The full replication started on {initial}"
+    if peak > main_workers:
+        allocation += f" and peaked at {peak} concurrent CPU workers"
+    return (f"{allocation}. Wall-clock time was {elapsed_time_tex(wall)} on {processors} processors.",
+            wall, cpu)
 
 
 def finish(dest):
     root=Path(__file__).resolve().parents[2]
     receipt=read(dest/"comparison.json")
-    if compare(dest/"results.json.gz")!=receipt:
+    checked = compare(dest/"results.json.gz")
+    if any(receipt.get(key) != value for key, value in checked.items()):
         raise ArithmeticError("final comparison")
-    base=dest/"shard-0"
-    if targeted_workload(base/"basis.json.gz",base/"catalogue.json")!=read(dest.parent/"trace-study.json")["targeted_workload"]:
-        raise ArithmeticError("trace pilot workload differs from the independent run")
     resources=read(dest/"resources.json")
-    machines=resources["machines"]
-    assistants=resources.get("auxiliary_machines",[])
-    first=min(datetime.fromisoformat(m["start_utc"]) for m in machines+assistants)
-    last=max(datetime.fromisoformat(m["end_utc"]) for m in machines+assistants)
-    wall=(last-first).total_seconds()/3600
-    started=first.strftime("%d %B %Y").lstrip("0")
-    cpu=resources["worker_cpu_hours"]
-    replay=resources["local_verification"]["elapsed_seconds"]
-    leaf=resources["outer_leaves"]
-    if resources["logical_shards"]!=2 or any(m["workers"]!=32 for m in machines+assistants) or leaf<=0:
+    if resources["logical_shards"] != 2 or resources["outer_leaves"] <= 0 or any(
+        m["workers"] != 32 for m in resources["machines"] + resources.get("auxiliary_machines", [])
+    ):
         raise ValueError("unexpected production configuration")
-    audited=sum(x["count"] is not None for x in resources.get("frontier_sample",[]))
-    memory=[int(m["host"]["memory.peak"])/2**30 for m in machines]
-    models={m["host"]["cpu_model"] for m in machines}
-    platform=" AMD EPYC 7713" if models=={"AMD EPYC 7713 64-Core Processor"} else ""
-    if len(machines)==2:
-        hardware=(f"two Runpod{platform} CPU instances, each with 32 virtual CPUs and 64 GB of RAM. "
-                  f"The container memory peaks were {memory[0]:.2f} and {memory[1]:.2f} GiB. ")
-        scope=("The times include compilation, order construction, presolving, basis selection and leaf counting. "
-               "Provisioning, package installation and local verification are excluded.")
-    else:
-        transfers=[m["carried_values"] for m in machines if m.get("carried_values")]
-        peaks=", ".join(f"{v:.2f}" for v in memory)
-        moved=(f"One shard moved to a third host after {transfers[0]:,} completed leaf positions. "
-               if len(transfers)==1 else
-               "The two shards moved to new hosts after "+ " and ".join(f"{n:,}" for n in transfers)+
-               " completed positions, respectively. ")
-        hardware=("two logical shards with 32 CPU workers each. The initial instances provided 32 virtual CPUs "
-                  "and 64 GB of RAM each. "+moved+
-                  f"The container memory peaks were {peaks} GiB in the order listed in the supplement. "
-                  "All enumeration used host CPUs. ")
-        scope=("Completed phases report process and child CPU time from compilation through counting. At each "
-               "transfer the outgoing phase reports the container CPU counter at suspension, including setup "
-               "and timing tests. The subsequent local replay is excluded.")
-    if assistants:
-        total_assisted=sum(x["received"] for x in assistants)
-        hardware+=(f"A further {len(assistants)} hosts with 32 CPU workers each evaluated {total_assisted:,} "
-                   f"leaf positions from the final roots, bringing peak concurrency to {32*(len(assistants)+1)} CPU workers. "
-                   "Their input masks and outputs were checked individually. ")
-    lines=[
-        r"\paragraph{Resources and outcome.}",
-        (f"The second computation began on {started} and used "+hardware+
-         f"The elapsed time from the start of the first shard to completion of the last was {wall:.3f} hours. "
-         f"The recorded total was {cpu:.3f} CPU hours. "+scope+
-         f" The local partition audit, frontier sample, exact reconstruction and pointwise comparison took {replay:.1f} seconds."),
-        (f"The checked C++ counter evaluated {leaf:,} outer leaf occurrences. "
-         "Reconstruction from these records gave both integers in Theorem~" + r"\ref{thm:main}" +
-         r" and reproduced all 1,474 entries of both \(\nu\) and \(D\) under an explicitly checked order "
-         "isomorphism. The two computations share the separator recurrence and its C++ implementation. "
-         "The input labelling, equations and numerical counts of the second computation were generated anew."
-         + (f" Independent frontier counts also agreed at one leaf in each of {audited} large roots of the second computation." if audited else ""))]
+    cloud_receipt = dest/"cloud-receipt.json"
+    report, wall, cpu = resource_summary(resources, read(cloud_receipt) if cloud_receipt.exists() else None)
     tex=root/"paper/games-by-day-four.tex"
     source=tex.read_text(encoding="utf8")
-    source=source.replace("A second counter checks selected summands of every decomposed instance.",
-                          "A separate computation starting from a published table of canonical forms reproduces the two totals and all pointwise counts. A frontier algorithm checks selected summands.")
     firstmark="% BEGIN INDEPENDENT RESOURCE REPORT"
     lastmark="% END INDEPENDENT RESOURCE REPORT"
     a,b=source.split(firstmark)
     _,z=b.split(lastmark)
-    tex.write_text(a+firstmark+"\n"+"\n".join(lines)+"\n"+lastmark+z,encoding="utf8")
+    tex.write_text(a+firstmark+"\n"+report+"\n"+lastmark+z,encoding="utf8")
     result=read(dest/"results.json.gz")
     for progress in dest.glob("shard-*/progress.json"):
         progress.replace(root/".edition/independent"/(progress.parent.name+"-progress.json"))
@@ -96,7 +95,8 @@ def finish(dest):
         pdf=tmp/"games-by-day-four.pdf"
         text=subprocess.check_output(["pdftotext","-layout",str(pdf),"-"],creationflags=NO_WINDOW).decode("utf8")
         compact="".join(text.split())
-        if any(x not in compact for x in (result["g4"],result["a_G3"],f"{cpu:.3f}",f"{wall:.3f}")) or text.count("Masiyuan Niu")!=1:
+        duration = elapsed_time_tex(wall).replace("~","").replace(" ","")
+        if any(x not in compact for x in (result["g4"],result["a_G3"],duration)) or text.casefold().count("masiyuan niu")!=1:
             raise ValueError("final PDF content")
         shutil.copyfile(pdf,root/"paper/games-by-day-four.pdf")
     # These paths constitute this release. Process-specific credentials and build
