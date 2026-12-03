@@ -4,8 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from compute.restart_exact.solve_campaign import field
-from compute.restart_exact.verify_leaf_totals import build, frontier_input
+from compute.restart_exact.frontier_check import build, frontier_input
 
 
 def main():
@@ -30,7 +29,8 @@ def main():
                                for v in range(size)) for s in range(1 << size))
             source.write_text("0 5 0 0\n" + "\n".join(map(str, down)) + "\n", encoding="ascii")
             raw = subprocess.check_output([str(bag), str(source), "100000", "fill", "hybrid"], text=True)
-            if " complete " not in raw or field(raw, "a_H") != expected:
+            fields = raw.split()
+            if "complete" not in fields or int(fields[fields.index("a_H") + 1]) != expected:
                 raise ArithmeticError(f"bag discrepancy on {down}")
             frontier_cases.append(frontier_input((1 << size) - 1, down, down))
             answers.append(expected)

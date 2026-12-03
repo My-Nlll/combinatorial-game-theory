@@ -8,3 +8,18 @@ work-exact/
 *.out
 *.sqlite*
 *.exe
+*.tex
+*.synctex.gz
+work-independent/
+
+# Local cloud deployment, monitoring, and PDF publication.
+/day-four-enumeration/programs/independent/cloud.py
+/day-four-enumeration/programs/independent/collector.py
+/day-four-enumeration/programs/independent/finish.py
+/day-four-enumeration/programs/independent/handover.py
+/day-four-enumeration/programs/independent/runpod_control.py
+/day-four-enumeration/programs/independent/serve.py
+/day-four-enumeration/programs/independent/tail_assist.py
+/day-four-enumeration/programs/independent/tail_gate.py
+/day-four-enumeration/programs/independent/tail_worker.py
+/day-four-enumeration/programs/independent/watch.ps1

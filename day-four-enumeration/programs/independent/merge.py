@@ -84,7 +84,7 @@ def merge(folders, regenerate=True):
             tmp=Path(scratch)
             planner,_=compile_binaries(tmp)
             sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-            from compute.restart_exact.verify_leaf_totals import build, exact_sample
+            from compute.restart_exact.frontier_check import build, exact_sample
             frontier=build("canonical_frontier",None,tmp)
             selected=set(sorted((r for r,n in enumerate(counts) if n>1),
                                 key=lambda r:(-counts[r],r))[:24])

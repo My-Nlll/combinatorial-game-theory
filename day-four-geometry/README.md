@@ -1,6 +1,6 @@
 # Order dimension and companion longitude on day four
 
-**Masiyuan Niu** · [Paper (PDF)](paper/dimension-and-longitude.pdf) · [LaTeX source](paper/dimension-and-longitude.tex)
+**Masiyuan Niu** · [Paper (PDF)](paper/dimension-and-longitude.pdf)
 
 The lattice of short partizan games born by day four has order dimension **99** and exactly **40** Boolean intervals of that dimension. Its maximum companion longitude is **210**. The only maximizers are the two games displayed in Theorem 1.1. They are companions of one another and lie on rank 1474. Removing them leaves maximum longitude **209**. The question of day-four dimension and longitude appears in [Nowakowski, problem E7](https://library.slmath.org/books/Book71/files/GONC6-04.pdf#page=31).
 
